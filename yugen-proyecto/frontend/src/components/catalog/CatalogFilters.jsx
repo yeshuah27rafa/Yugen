@@ -1,7 +1,7 @@
 // components/catalog/CatalogFilters.jsx
 // Barra de filtros: categorías, búsqueda por nombre, obra, disponibilidad y orden.
 import { useEffect, useState } from "react";
-import { AVAILABILITY_OPTIONS, SORT_OPTIONS, categoryOptionsFromState } from "../../utils/catalogOptions.js";
+import { AVAILABILITY_OPTIONS, categoryOptionsFromState } from "../../utils/catalogOptions.js";
 
 // Espera a que el usuario deje de escribir antes de consultar la API.
 const SEARCH_DELAY_MS = 350;
