@@ -61,7 +61,7 @@ export default function Hero({ products }) {
         <h1 id="hero-title" className="hero__title">Piezas elegidas por una razón.</h1>
         <p className="hero__lead">Pines, mangas, figuras y mousepads ligados a obras concretas, con la razón escrita junto a cada uno.</p>
         <div className="hero__actions">
-          <Link className="button" to="/catalogo">Ver el catálogo</Link>
+          <span className="hero__catalog-cta"><Link className="button" to="/catalogo">Ver el catálogo</Link><span className="hero__catalog-hint" aria-hidden="true">¿Primera vez? Empieza aquí ↙</span></span>
           <Link className="text-link" to="/#manifiesto">Cómo elegimos</Link>
         </div>
       </div>

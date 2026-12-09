@@ -10,12 +10,12 @@ export default function EditorialSection() {
         <p className="micro">Por qué existe Yugen</p>
         <h2 id="editorial-title">No vendemos lo que más se pide. Guardamos lo que se queda.</h2>
         <p className="manifesto__lead">
-          Yugen es una tienda curada de pines, mangas, figuras y mousepads ligados a obras concretas. La selección no depende de lo popular ni de lo difícil de conseguir, sino de una conexión real con su estética, su atmósfera o su carga simbólica.
+          Seleccionamos pines, mangas, figuras y mousepads por su conexión con una obra: su estética, su atmósfera y aquello que permanece después de verla.
         </p>
         <dl className="criteria">
-          <div><dt>Conexión</dt><dd>Cada pieza responde a una obra específica, no a una tendencia.</dd></div>
-          <div><dt>Criterio</dt><dd>Pocas piezas, y siempre con la razón por la que están aquí.</dd></div>
-          <div><dt>Atmósfera</dt><dd>El objeto conserva algo del tono de la obra que lo inspira.</dd></div>
+          <div><dt>Conexión</dt><dd>Una pieza debe conectar con una obra, no con una moda.</dd></div>
+          <div><dt>Criterio</dt><dd>Elegimos con intención y sabemos por qué está aquí.</dd></div>
+          <div><dt>Atmósfera</dt><dd>Buscamos que conserve algo de su esencia.</dd></div>
         </dl>
       </div>
       <aside className="manifesto__def" data-reveal>

@@ -37,7 +37,7 @@ export default function Catalog() {
 
   return (
     <section className="catalog-page">
-      <header className="section__head"><div><p className="micro">Todo lo que hay</p><h1>Catálogo</h1></div><p>Consulta disponibilidad y precio. Coordinamos la compra directamente contigo.</p></header>
+      <header className="section__head catalog-heading"><div><p className="micro">Todo lo que hay</p><h1>Catálogo</h1></div><label className="catalog-sort"><span>Ordenar</span><select id="catalog-sort" value={filters.sort} onChange={(event) => updateFilter("sort", event.target.value)}>{[["newest","Novedades"],["price-asc","Precio: menor a mayor"],["price-desc","Precio: mayor a menor"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label><p>Consulta disponibilidad y precio. Coordinamos la compra directamente contigo.</p></header>
       <CatalogFilters filters={filters} works={works} categories={categories} onChange={updateFilter} />
       {products.status === "ready" ? <p className="catalog-count" aria-live="polite">{products.data.length === 1 ? "1 pieza" : `${products.data.length} piezas`}</p> : null}
       {products.status === "loading" ? (

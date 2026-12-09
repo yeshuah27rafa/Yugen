@@ -80,14 +80,6 @@ export default function CatalogFilters({ filters, works, categories, onChange })
           </select>
         </div>
 
-        <div className="field">
-          <label htmlFor="catalog-sort">Ordenar</label>
-          <select id="catalog-sort" value={filters.sort} onChange={(event) => onChange("sort", event.target.value)}>
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>{option.label}</option>
-            ))}
-          </select>
-        </div>
       </div>
       {works.status === "error" ? (
         <p className="status status--error" role="alert">No pudimos cargar la lista de obras. Los demás filtros siguen funcionando.</p>
