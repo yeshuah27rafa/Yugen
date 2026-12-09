@@ -83,10 +83,12 @@ router.get("/:slug/related", asyncHandler(async (req, res) => {
     return res.status(404).json({ error: "Producto no encontrado." });
   }
 
-  const sameWork = await Product.find({ work: product.work, _id: { $ne: product._id } })
-    .sort(SORT_FIELDS.newest)
-    .limit(RELATED_LIMIT)
-    .populate("work", WORK_FIELDS);
+  const sameWork = product.work
+    ? await Product.find({ work: product.work, _id: { $ne: product._id } })
+      .sort(SORT_FIELDS.newest)
+      .limit(RELATED_LIMIT)
+      .populate("work", WORK_FIELDS)
+    : [];
 
   let related = sameWork;
   const missing = RELATED_LIMIT - sameWork.length;

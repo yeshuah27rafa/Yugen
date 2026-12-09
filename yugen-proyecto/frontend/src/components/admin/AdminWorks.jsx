@@ -6,7 +6,7 @@ import { useApi } from "../../hooks/useApi.js";
 import DataState from "../DataState.jsx";
 import PieceArt from "../art/PieceArt.jsx";
 
-const EMPTY = { title: "", slug: "", year: "", synopsis: "", cover: "", sortOrder: 0, showOnHome: true };
+const EMPTY = { title: "", slug: "", year: "", synopsis: "", cover: "", sortOrder: 0, catalogOrder: "", showOnHome: true };
 
 function WorkArtwork({ work, className = "" }) {
   const [failed, setFailed] = useState(false);
@@ -18,7 +18,7 @@ function WorkArtwork({ work, className = "" }) {
 function toDraft(work) {
   return work ? {
     title: work.title || "", slug: work.slug || "", year: work.year || "", synopsis: work.synopsis || "",
-    cover: work.cover || "", sortOrder: work.sortOrder || 0, showOnHome: work.showOnHome !== false
+    cover: work.cover || "", sortOrder: work.sortOrder || 0, catalogOrder: Number.isInteger(work.catalogOrder) ? work.catalogOrder : "", showOnHome: work.showOnHome !== false
   } : { ...EMPTY };
 }
 
@@ -92,7 +92,8 @@ export default function AdminWorks() {
             <label className="field">Título<input value={draft.title} maxLength={120} onChange={(event) => update("title", event.target.value)} required /></label>
             <label className="field">Slug<input value={draft.slug} pattern="[a-z0-9]+(-[a-z0-9]+)*" onChange={(event) => update("slug", event.target.value.toLowerCase())} required /><span className="status">Se utiliza en el enlace de colección.</span></label>
             <label className="field">Año<input type="number" min="1900" max="2200" value={draft.year} onChange={(event) => update("year", event.target.value)} /></label>
-            <label className="field">Orden en el índice<input type="number" min="0" max="9999" value={draft.sortOrder} onChange={(event) => update("sortOrder", Number(event.target.value))} /></label>
+            <label className="field">Orden en el índice de portada<input type="number" min="0" max="9999" value={draft.sortOrder} onChange={(event) => update("sortOrder", Number(event.target.value))} /><span className="status">Solo afecta al índice editorial de Home.</span></label>
+            <label className="field">Orden en «Todos» (opcional)<input type="number" min="0" max="9999" value={draft.catalogOrder} placeholder="Automático" onChange={(event) => update("catalogOrder", event.target.value === "" ? "" : Number(event.target.value))} /><span className="status">Un número menor aparece antes. Si lo dejas vacío, la obra se ordena por la fecha de su pieza más reciente.</span></label>
             <label className="field">Portada de la colección<input type="text" value={draft.cover} placeholder="https://… o /assets/…" onChange={(event) => update("cover", event.target.value)} /><span className="status">Esta imagen aparece en el índice y en la página propia de la colección. Puedes usar una URL pública o una ruta local de /assets/.</span></label>
             <label className="field field--check"><input type="checkbox" checked={draft.showOnHome} onChange={(event) => update("showOnHome", event.target.checked)} />Mostrar en el índice de la portada</label>
           </div>
@@ -115,11 +116,11 @@ export default function AdminWorks() {
       <DataState state={works} emptyText="Todavía no hay obras registradas." render={(items) => (
         <div className="admin-table-wrap">
           <table className="admin-table">
-            <thead><tr><th>Obra</th><th>Año</th><th>Descripción</th><th>Orden</th><th>Índice</th><th><span className="sr-only">Acciones</span></th></tr></thead>
+            <thead><tr><th>Obra</th><th>Año</th><th>Descripción</th><th>Orden Home</th><th>Orden «Todos»</th><th>Índice</th><th><span className="sr-only">Acciones</span></th></tr></thead>
             <tbody>{items.map((work) => (
               <tr key={work._id}>
                 <td data-label="Obra"><span className="admin-work-cell"><WorkArtwork work={work} /><span><strong>{work.title}</strong><small className="admin-table__sub">{work.slug}</small></span></span></td>
-                <td data-label="Año">{work.year || "—"}</td><td data-label="Descripción" className="admin-work-description">{work.synopsis || "Sin descripción"}</td><td data-label="Orden">{work.sortOrder || 0}</td><td data-label="Índice">{work.showOnHome === false ? "Oculta" : "Visible"}</td>
+                <td data-label="Año">{work.year || "—"}</td><td data-label="Descripción" className="admin-work-description">{work.synopsis || "Sin descripción"}</td><td data-label="Orden Home">{work.sortOrder || 0}</td><td data-label="Orden «Todos»">{Number.isInteger(work.catalogOrder) ? work.catalogOrder : "Automático"}</td><td data-label="Índice">{work.showOnHome === false ? "Oculta" : "Visible"}</td>
                 <td data-label="Acciones" className="admin-table__actions"><button className="link-button" type="button" onClick={() => edit(work)}>Editar</button><button className="link-button link-button--danger" type="button" disabled={busy} onClick={() => remove(work)}>Eliminar</button></td>
               </tr>
             ))}</tbody>

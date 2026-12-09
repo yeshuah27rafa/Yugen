@@ -95,3 +95,15 @@ test("rechaza órdenes de selección negativos, decimales o fuera de rango", () 
   assert.ok(validateProduct(Object.assign({}, base, { recommendedOrder: 1.5 })).errors.length > 0);
   assert.ok(validateProduct(Object.assign({}, base, { featuredOrder: 10000 })).errors.length > 0);
 });
+
+
+test("permite guardar una pieza sin obra para la selección general", () => {
+  const result = validateProduct({ ...base, work: "" });
+  assert.deepStrictEqual(result.errors, []);
+  assert.strictEqual(result.data.work, null);
+});
+
+test("sigue rechazando una referencia de obra mal formada", () => {
+  const result = validateProduct({ ...base, work: "no-es-un-id" });
+  assert.ok(result.errors.some((message) => message.includes("obra")));
+});
