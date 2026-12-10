@@ -21,7 +21,7 @@ export default function EditorialSection() {
       <aside className="manifesto__def" data-reveal>
         <p className="micro" lang="ja">幽玄 · yūgen</p>
         <p>Lo profundo y sutil; aquello que sugiere más de lo que muestra.</p>
-        <Link className="text-link" to="/manifiesto">Conoce por qué existe Yugen</Link>
+        <Link className="text-link" to="/manifiesto">Descubre qué nos mueve</Link>
       </aside>
     </section>
   );
