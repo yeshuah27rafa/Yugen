@@ -25,7 +25,7 @@ function WorkCard({ work, index }) {
       </div>
       <div className="manifesto-work__copy">
         <div><h3>{work.title}</h3>{work.year ? <span>{work.year}</span> : null}</div>
-        {work.synopsis ? <p>{work.synopsis}</p> : <p>Una obra que puede abrir distintas formas de mirar y conectar.</p>}
+        {work.synopsis ? <p className="manifesto-work__synopsis">{work.synopsis}</p> : <p>Una obra que puede abrir distintas formas de mirar y conectar.</p>}
         <span className="manifesto-work__link">Explorar colección ↗</span>
       </div>
     </Link>
