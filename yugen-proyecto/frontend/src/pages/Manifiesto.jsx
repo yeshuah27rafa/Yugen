@@ -42,7 +42,7 @@ export default function Manifiesto() {
       <header className="manifesto-page__head">
         <p className="micro">Nuestra mirada · Archivo YG-001</p>
         <h1>Una selección también puede ser una forma de encontrarse.</h1>
-        <p>Yugen nace del deseo de reunir objetos que mantienen cerca algo de las obras que nos acompañan: su imagen, su atmósfera, su sensibilidad o la impresión que dejan.</p>
+        <p className="manifesto-page__intro">Yugen nace del deseo de reunir objetos que mantienen cerca algo de las obras que nos acompañan: su imagen, su atmósfera, su sensibilidad o la impresión que dejan.</p>
         <span className="manifesto-page__index" aria-hidden="true">幽玄</span>
         <span className="manifesto-page__folio" aria-hidden="true">YUGEN / 001 — PANAMÁ</span>
       </header>
