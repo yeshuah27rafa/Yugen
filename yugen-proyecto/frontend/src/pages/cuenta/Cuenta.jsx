@@ -15,6 +15,7 @@ export default function Cuenta() {
   const wishlist = useWishlist();
   const [requests, setRequests] = useState([]);
   const [previewRequest, setPreviewRequest] = useState(null);
+  const [previewExport, setPreviewExport] = useState("");
   const [requestsLoading, setRequestsLoading] = useState(true);
   const [session, setSession] = useState({ status: "loading", name: "", email: "" });
   const [notice, setNotice] = useState({ kind: "", text: "" });
@@ -167,8 +168,8 @@ footer{margin-top:30px;color:var(--muted);font-size:12px}
   async function handleExport() {
     try {
       const response = await clienteGet("/cuenta/datos");
-      downloadExport(buildReadableExport(response), "text/html;charset=utf-8", "mi-archivo-personal-yugen.html");
-      show("ok", "Tu informe personal está listo. Puedes abrirlo sin conexión o imprimirlo.");
+      setPreviewExport(buildReadableExport(response));
+      show("ok", "Revisa tu informe antes de descargarlo.");
     } catch (failure) {
       show("error", failure.message);
     }
@@ -284,7 +285,7 @@ footer{margin-top:30px;color:var(--muted);font-size:12px}
           <h2>Exportar información</h2>
           <p className="status">Descarga una copia legible de la información de tu cuenta, tus solicitudes y tu lista de deseos.</p>
           <div className="form-foot">
-            <button className="button" type="button" onClick={handleExport}>Descargar informe</button>
+            <button className="button" type="button" onClick={handleExport}>Vista previa del informe</button>
           </div>
         </section>
 
@@ -298,6 +299,21 @@ footer{margin-top:30px;color:var(--muted);font-size:12px}
           </form>
         </section>
       </div>
+      {previewExport !== "" ? (
+        <div className="account-export-preview" role="dialog" aria-modal="true" aria-labelledby="account-export-preview-title">
+          <section className="account-export-preview__panel">
+            <header className="account-export-preview__head">
+              <div><p className="micro">Tu archivo personal</p><h2 id="account-export-preview-title">Vista previa del informe</h2></div>
+              <button className="btn-ghost" type="button" onClick={() => setPreviewExport("")} aria-label="Cerrar vista previa">Cerrar</button>
+            </header>
+            <iframe className="account-export-preview__frame" title="Vista previa de tu informe personal" srcDoc={previewExport} sandbox="" />
+            <footer className="account-export-preview__actions">
+              <button className="button" type="button" onClick={() => downloadExport(previewExport, "text/html;charset=utf-8", "mi-archivo-personal-yugen.html")}>Descargar informe</button>
+              <button className="btn-ghost" type="button" onClick={() => setPreviewExport("")}>Volver a mi cuenta</button>
+            </footer>
+          </section>
+        </div>
+      ) : null}
       <div className="account-dashboard__logout"><button className="btn-ghost" type="button" onClick={handleLogout}>Cerrar sesión</button></div>
     </section>
   );
