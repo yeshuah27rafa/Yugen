@@ -58,7 +58,7 @@ export default function CuentaRegistro() {
         form.reset();
         setPrivacyAccepted(false);
         navigate("/cuenta", { replace: true });
-      } catch (loginFailure) {
+      } catch {
         form.reset();
         setPrivacyAccepted(false);
         setMessage("Tu cuenta se creó correctamente, pero no pudimos iniciar tu sesión automáticamente. Puedes entrar con el correo y la contraseña que acabas de registrar.");
