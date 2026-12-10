@@ -34,7 +34,7 @@ const sensitiveLimiter = rateLimit({
   message: { error: "Demasiadas solicitudes. Espera unos minutos e intenta de nuevo." }
 });
 
-// Inicio de sesión de cliente: fallos por IP y por par IP-correo; solo cuentan los fallos.
+// Inicio de sesión de cliente: límite general por IP; solo cuentan los fallos.
 const loginIpLimiter = rateLimit({
   windowMs: WINDOW_MS,
   limit: 30,
