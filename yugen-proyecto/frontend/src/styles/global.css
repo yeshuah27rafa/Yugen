@@ -3011,11 +3011,20 @@ html { scroll-behavior: smooth; }
 
 
 /* Ajustes editoriales puntuales solicitados. */
-.manifesto-principle p { text-align: justify; text-justify: inter-word; }
-.manifesto-work__synopsis { text-align: justify; text-justify: inter-word; }
+.manifesto-principle p,
+.manifesto-work__synopsis { text-align: center; }
+
+/* En pantallas amplias, el texto vertical fluye en una sola línea. */
+.hero__vertical br { display: none; }
+
+@media (max-width: 760px) {
+  /* En móvil y pantallas pequeñas se conserva el salto para mejorar la lectura. */
+  .hero__vertical br { display: initial; }
+}
+
 @media (max-width: 560px) {
   /* El texto de apertura conserva su titular y gana algo de aire en el párrafo. */
   .manifesto-page__intro { font-size: 13px; line-height: 1.58; }
-  /* Centrado dentro del eje vertical del collage, sin cambiar el salto de línea. */
+  /* Centrado dentro del eje vertical del collage. */
   .hero__vertical { text-align: center; }
 }
