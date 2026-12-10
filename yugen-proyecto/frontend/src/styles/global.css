@@ -3146,3 +3146,42 @@ html { scroll-behavior: smooth; }
   }
   .privacy-notice__actions > button { width: 100%; padding-inline: 8px; }
 }
+
+
+/* Miniaturas de piezas en el detalle de solicitudes del administrador. */
+.admin-request-items { list-style: none; padding: 0; gap: 10px; }
+.admin-request-item {
+  display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 8px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.02);
+}
+.admin-request-item__image {
+  flex: 0 0 58px; width: 58px; aspect-ratio: 1 / 1;
+  overflow: hidden; border: 1px solid var(--line-soft); background: var(--surface-2);
+}
+.admin-request-item__image img,
+.admin-request-item__image .piece-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.admin-request-item__details { display: grid; gap: 4px; min-width: 0; }
+.admin-request-item__details strong { overflow-wrap: anywhere; color: var(--cream); font-size: 13px; }
+.admin-request-item__details span { color: var(--muted); font-size: 12px; }
+
+/* Control de cantidad consistente entre carrito rápido y carrito completo. */
+.cart-quantity { display: grid; gap: 6px; }
+.cart-quantity__label { color: var(--muted); font-size: 13px; }
+.cart-quantity__controls { display: flex; align-items: center; gap: 0; }
+.cart-quantity__controls button {
+  display: grid; place-items: center; width: 38px; height: 42px;
+  border: 1px solid var(--line); background: rgba(239,230,210,.06);
+  color: var(--cream); font: 500 20px/1 var(--sans); cursor: pointer;
+}
+.cart-quantity__controls button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.cart-quantity__controls button:disabled { opacity: .35; cursor: not-allowed; }
+.cart-quantity__controls input {
+  width: 54px; height: 42px; padding: 8px 4px; text-align: center;
+  border-inline: 0; appearance: textfield; -moz-appearance: textfield;
+}
+.cart-quantity__controls input::-webkit-inner-spin-button,
+.cart-quantity__controls input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+@media (max-width: 560px) {
+  .admin-request-item__image { flex-basis: 54px; width: 54px; }
+  .cart-quantity__controls button { width: 40px; }
+}
