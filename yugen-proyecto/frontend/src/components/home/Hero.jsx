@@ -62,9 +62,9 @@ export default function Hero({ products }) {
         <p className="hero__lead">Pines, mangas, figuras y mousepads ligados a obras concretas, con la razón escrita junto a cada uno.</p>
         <div className="hero__actions">
           <span className="hero__catalog-cta">
-            <span className="hero__catalog-hint hero__catalog-hint--top" aria-hidden="true">¿Primera vez?</span>
+            <span className="hero__catalog-hint hero__catalog-hint--top" aria-hidden="true">Primera vez</span>
             <Link className="button" to="/catalogo">Ver el catálogo</Link>
-            <span className="hero__catalog-hint hero__catalog-hint--bottom" aria-hidden="true">Empieza aquí. Haz clic aquí ↙</span>
+            <span className="hero__catalog-hint hero__catalog-hint--bottom" aria-hidden="true">Haz clic aquí ↙</span>
           </span>
           <Link className="text-link" to="/#manifiesto">Cómo elegimos</Link>
         </div>
