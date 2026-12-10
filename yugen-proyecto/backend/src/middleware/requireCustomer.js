@@ -17,7 +17,7 @@ module.exports = async function requireCustomer(req, res, next) {
       return res.status(401).json({ error: "Tu sesión se cerró. Vuelve a iniciar sesión." });
     }
     const customer = await Customer.findById(payload.sub);
-    if (customer === null || customer.emailVerifiedAt === null || customer.tokenVersion !== payload.tv) {
+    if (customer === null || customer.tokenVersion !== payload.tv) {
       return res.status(401).json({ error: "Tu sesión ya no es válida. Vuelve a iniciar sesión." });
     }
     req.customer = {
