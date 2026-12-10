@@ -2815,7 +2815,6 @@ html { scroll-behavior: smooth; }
 }
 .gallery__arrow:hover, .gallery__arrow:focus-visible { opacity: 1; background: rgba(12,9,16,.78); transform: scale(1.06); }
 .gallery__arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-@media (hover: none), (pointer: coarse) { .gallery__arrows { display: none; } }
 
 /* La frase vertical del collage sube apenas, sin cambiar su escala ni competir con las piezas. */
 @media (max-width: 560px) {
