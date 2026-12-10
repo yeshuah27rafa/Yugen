@@ -62,6 +62,13 @@ export default function ProductDetail() {
             {inStock && item.stock > 0 ? ` · ${item.stock} disponibles` : ""}
           </p>
 
+          {item.contexto ? (
+            <section className="ficha" aria-labelledby="ficha-title">
+              <h2 id="ficha-title">Por qué está aquí</h2>
+              <p>{item.contexto}</p>
+            </section>
+          ) : null}
+
           <ProductInquiry product={item} />
 
           {item.description ? <p className="detail__description">{item.description}</p> : null}
@@ -75,13 +82,6 @@ export default function ProductDetail() {
                 </div>
               ))}
             </dl>
-          ) : null}
-
-          {item.contexto ? (
-            <section className="ficha" aria-labelledby="ficha-title">
-              <h2 id="ficha-title">Por qué está aquí</h2>
-              <p>{item.contexto}</p>
-            </section>
           ) : null}
 
           <AddToCartButton productId={item._id} availability={item.availability} />
