@@ -64,7 +64,6 @@ export default function Hero({ products }) {
           <span className="hero__catalog-cta">
             <span className="hero__catalog-hint hero__catalog-hint--top" aria-hidden="true">¿Primera vez?</span>
             <Link className="button" to="/catalogo">Ver el catálogo</Link>
-            
           </span>
           <Link className="text-link" to="/#manifiesto">Cómo elegimos</Link>
         </div>

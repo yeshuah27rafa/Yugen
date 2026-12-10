@@ -2760,6 +2760,7 @@ html { scroll-behavior: smooth; }
 
 
 /* Ajustes solicitados tras la revisión móvil. */
+.hero__scroll-hint { display: none; }
 @media (max-width: 560px) {
   /* Menú y Buscar quedan juntos a la izquierda; la marca ya no compite con Buscar. */
   .site-header {
