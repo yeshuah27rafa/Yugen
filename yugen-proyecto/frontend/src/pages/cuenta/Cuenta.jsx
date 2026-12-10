@@ -234,7 +234,7 @@ footer{margin-top:30px;color:var(--muted);font-size:12px}
 
       <section className="account-recent" aria-labelledby="account-recent-title">
         <div className="account-recent__head"><div><p className="micro">Actividad reciente</p><h2 id="account-recent-title">Tus últimas solicitudes.</h2></div><Link className="text-link" to="/cuenta/solicitudes">Ver historial ↗</Link></div>
-        {requestsLoading ? <p className="status status--loading">Cargando tu actividad…</p> : requests.length === 0 ? <div className="account-recent__empty"><span aria-hidden="true">✳</span><div><strong>Aquí comenzará tu historial.</strong><p>Cuando envíes una solicitud, podrás consultar su evolución desde este espacio.</p></div><Link className="link-button" to="/catalogo">Explorar catálogo ↗</Link></div> : (
+        {requestsLoading ? <p className="status status--loading">Cargando tu actividad…</p> : requests.length === 0 ? <div className="account-recent__empty"><div><strong>Aquí comenzará tu historial.</strong><p>Cuando envíes una solicitud, podrás consultar su evolución desde este espacio.</p></div><Link className="link-button" to="/catalogo">Explorar catálogo ↗</Link></div> : (
           <div className="account-recent__list">{requests.slice(0, 3).map((request) => { const first = request.items?.[0]; return <article className="account-recent__item" key={request.code}>
             <Link className="account-recent__item-main" to={`/cuenta/solicitudes/${encodeURIComponent(request.code)}`} aria-label={`Abrir seguimiento de la solicitud ${request.code}`}>
               <div className="account-recent__image">{first?.image?.url ? <ProductImage image={first.image} product={{ name: first.name }} /> : <span aria-hidden="true">幽玄</span>}</div>
