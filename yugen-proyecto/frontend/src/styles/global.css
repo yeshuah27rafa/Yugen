@@ -2757,3 +2757,42 @@ html { scroll-behavior: smooth; }
   .collections-index-shelf__head { grid-template-columns: 78px minmax(0,1fr); gap: 12px; }
   .collections-index-shelf__track > .product-card { flex-basis: 66vw; }
 }
+
+
+/* Ajustes solicitados tras la revisión móvil. */
+@media (max-width: 560px) {
+  /* Menú y Buscar quedan juntos a la izquierda; la marca ya no compite con Buscar. */
+  .site-header {
+    grid-template-columns: auto auto minmax(0,1fr) auto auto;
+    column-gap: 1px;
+    padding-inline: 7px;
+  }
+  .site-header > .nav--left,
+  .site-header > .nav--right { display: contents; }
+  .site-header > .nav--left .nav-menu { grid-column: 1; grid-row: 1; }
+  .site-header > .wordmark { grid-column: 3; grid-row: 1; justify-self: center; font-size: 16px; letter-spacing: .08em; }
+  .site-header > .nav--right .nav-show-sm { display: inline-flex; grid-column: 2; grid-row: 1; }
+  .site-header > .nav--right .nav-wishlist { grid-column: 4; grid-row: 1; }
+  .site-header > .nav--right .nav-cart { grid-column: 5; grid-row: 1; }
+  .site-header .nav-link { padding-inline: 4px; font-size: 9px; letter-spacing: .035em; gap: 3px; }
+  .site-header .nav-wishlist { padding-inline: 3px; }
+  .site-header .nav-cart .badge,
+  .site-header .nav-wishlist .badge { min-width: 15px; height: 15px; padding-inline: 3px; font-size: 8px; }
+
+  /* Reducir el botón solo un 10%, sin alterar otros botones del sitio. */
+  .hero__catalog-cta .button { padding: 11.7px 21.6px; font-size: 10.8px; }
+
+  /* Collage más compacto y elevado para liberar el texto vertical. */
+  .hero__stage { min-height: 300px; margin-bottom: 20px; }
+  .plate--a { width: 43%; right: 12%; top: -2%; }
+  .plate--b { width: 27%; left: 5%; bottom: 20%; }
+  .plate--c { width: 21.5%; right: 4%; bottom: 23%; }
+  .hero__vertical { top: 0; right: 1px; z-index: 4; font-size: 7px; }
+  .hero__scroll-hint {
+    position: absolute; left: 50%; bottom: -17px; transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font: 700 9px/1.2 var(--mono);
+    letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  }
+  .hero__scroll-hint span { font-size: 17px; line-height: .8; }
+}

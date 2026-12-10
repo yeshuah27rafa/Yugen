@@ -64,7 +64,7 @@ export default function Hero({ products }) {
           <span className="hero__catalog-cta">
             <span className="hero__catalog-hint hero__catalog-hint--top" aria-hidden="true">¿Primera vez?</span>
             <Link className="button" to="/catalogo">Ver el catálogo</Link>
-            <span className="hero__catalog-hint hero__catalog-hint--bottom" aria-hidden="true">Haz clic aquí ↙</span>
+            
           </span>
           <Link className="text-link" to="/#manifiesto">Cómo elegimos</Link>
         </div>
@@ -90,6 +90,7 @@ export default function Hero({ products }) {
           );
         })}
         <p className="hero__vertical micro" aria-hidden="true">Una sensación difícil de explicar</p>
+        <p className="hero__scroll-hint">Desplaza aquí <span aria-hidden="true">→</span></p>
       </div>
     </section>
   );
