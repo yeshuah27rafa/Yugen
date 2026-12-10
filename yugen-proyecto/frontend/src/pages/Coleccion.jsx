@@ -46,7 +46,7 @@ export default function Coleccion() {
           <p>Objetos distintos, conectados por una misma obra.</p>
         </header>
         <DataState state={products} emptyText="Todavía no hay piezas asociadas a esta obra." render={(items) => (
-          <div className="grid">{items.map((product) => <ProductCard key={product._id} product={product} />)}</div>
+          <div className="collection-products__track" aria-label={`Piezas de ${item.title}`} tabIndex={0}>{items.map((product) => <ProductCard key={product._id} product={product} />)}</div>
         )} />
       </section>
       <div className="collection-page__more"><Link className="button" to="/catalogo">Volver al catálogo</Link></div>

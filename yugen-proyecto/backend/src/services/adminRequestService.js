@@ -239,16 +239,18 @@ function normalizeWork(data) {
   const cover = String(data.cover || "").trim();
   const year = data.year === "" || data.year === undefined || data.year === null ? null : Number(data.year);
   const sortOrder = data.sortOrder === "" || data.sortOrder === undefined || data.sortOrder === null ? 0 : Number(data.sortOrder);
+  const catalogOrder = data.catalogOrder === "" || data.catalogOrder === undefined || data.catalogOrder === null ? null : Number(data.catalogOrder);
   if (title === "" || title.length > 120 || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) === false || slug.length > 120) {
     throw fail(400, "La obra necesita un título y un enlace (slug) válido.");
   }
   if (year !== null && year !== undefined && (!Number.isInteger(year) || year < 1900 || year > 2200)) throw fail(400, "El año debe estar entre 1900 y 2200.");
-  if (!Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 9999) throw fail(400, "El orden debe ser un entero entre 0 y 9999.");
+  if (!Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 9999) throw fail(400, "El orden del índice debe ser un entero entre 0 y 9999.");
+  if (catalogOrder !== null && (!Number.isInteger(catalogOrder) || catalogOrder < 0 || catalogOrder > 9999)) throw fail(400, "El orden del catálogo debe ser un entero entre 0 y 9999, o quedar vacío para usar el orden automático.");
   if (synopsis.length > 2000) throw fail(400, "La descripción no puede superar 2000 caracteres.");
   const safeLocalCover = /^\/assets\/[a-zA-Z0-9_./-]+$/.test(cover) && !cover.includes("..");
   const safeRemoteCover = /^https?:\/\/[^\s]+$/i.test(cover);
   if (cover !== "" && !safeRemoteCover && !safeLocalCover) throw fail(400, "La portada debe usar una URL http(s) o una ruta local segura dentro de /assets/.");
-  return { title, slug, year, synopsis, cover, sortOrder, showOnHome: data.showOnHome !== false };
+  return { title, slug, year, synopsis, cover, sortOrder, catalogOrder, showOnHome: data.showOnHome !== false };
 }
 
 async function createWork(data) {

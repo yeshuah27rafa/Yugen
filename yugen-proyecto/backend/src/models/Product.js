@@ -1,5 +1,5 @@
 // models/Product.js
-// Producto de la tienda. Cada producto pertenece a una obra y puede tener varias imágenes.
+// Producto de la tienda. Puede vincularse a una obra o formar parte de la selección general.
 const mongoose = require("mongoose");
 
 // Imagen con marca de principal: la principal aparece en tarjetas y secciones destacadas.
@@ -19,7 +19,7 @@ const productSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   slug: { type: String, required: true, unique: true, trim: true, lowercase: true },
   category: { type: String, required: true, trim: true, lowercase: true },
-  work: { type: mongoose.Schema.Types.ObjectId, ref: "Work", required: true },
+  work: { type: mongoose.Schema.Types.ObjectId, ref: "Work", default: null },
   // Precio opcional: null significa "consultar". Se administrará desde el panel en la etapa 4.
   price: { type: Number, min: 0, default: null },
   stock: { type: Number, default: 0, min: 0 },

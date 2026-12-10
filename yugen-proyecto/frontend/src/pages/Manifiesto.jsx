@@ -25,7 +25,7 @@ function WorkCard({ work, index }) {
       </div>
       <div className="manifesto-work__copy">
         <div><h3>{work.title}</h3>{work.year ? <span>{work.year}</span> : null}</div>
-        {work.synopsis ? <p>{work.synopsis}</p> : <p>Una obra que puede abrir distintas formas de mirar y conectar.</p>}
+        {work.synopsis ? <p className="manifesto-work__synopsis">{work.synopsis}</p> : <p>Una obra que puede abrir distintas formas de mirar y conectar.</p>}
         <span className="manifesto-work__link">Explorar colección ↗</span>
       </div>
     </Link>
@@ -42,7 +42,7 @@ export default function Manifiesto() {
       <header className="manifesto-page__head">
         <p className="micro">Nuestra mirada · Archivo YG-001</p>
         <h1>Una selección también puede ser una forma de encontrarse.</h1>
-        <p>Yugen nace del deseo de reunir objetos que mantienen cerca algo de las obras que nos acompañan: su imagen, su atmósfera, su sensibilidad o la impresión que dejan.</p>
+        <p className="manifesto-page__intro">Yugen nace del deseo de reunir objetos que mantienen cerca algo de las obras que nos acompañan: su imagen, su atmósfera, su sensibilidad o la impresión que dejan.</p>
         <span className="manifesto-page__index" aria-hidden="true">幽玄</span>
         <span className="manifesto-page__folio" aria-hidden="true">YUGEN / 001 — PANAMÁ</span>
       </header>

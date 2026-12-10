@@ -5,6 +5,7 @@ import { apiDelete, apiGet, apiPost } from "../../api/client.js";
 import { useApi } from "../../hooks/useApi.js";
 import { formatPrice } from "../../utils/format.js";
 import DataState from "../DataState.jsx";
+import ProductImage from "../art/ProductImage.jsx";
 
 const STATUS_LABEL = {
   nueva: "Nueva", aprobada: "Aprobada", en_proceso: "En proceso",
@@ -166,9 +167,17 @@ function RequestDetail({ id, onChanged, onDeleted }) {
       <p className="status">Entrega: {DELIVERY_LABEL[request.deliveryMethod]}{request.contactedAt ? ` · contactado ${new Date(request.contactedAt).toLocaleString()}` : ""}</p>
       {request.comment ? <p>{request.comment}</p> : null}
 
-      <ul className="admin-lines">
+      <ul className="admin-lines admin-request-items">
         {request.items.map((item, index) => (
-          <li key={`${item.product}-${index}`}>{item.nameSnapshot} × {item.quantity} · {item.priceSnapshot === null ? "a consultar" : formatPrice(item.priceSnapshot)}</li>
+          <li className="admin-request-item" key={`${item.product}-${index}`}>
+            <div className="admin-request-item__image">
+              <ProductImage image={item.imageSnapshot} product={{ name: item.nameSnapshot, category: "otro" }} />
+            </div>
+            <div className="admin-request-item__details">
+              <strong>{item.nameSnapshot}</strong>
+              <span>× {item.quantity} · {item.priceSnapshot === null ? "a consultar" : formatPrice(item.priceSnapshot)}</span>
+            </div>
+          </li>
         ))}
       </ul>
       <p><strong>Total con precio:</strong> {formatPrice(total)}</p>

@@ -28,6 +28,7 @@ let mailer;
 
 const EMAIL = "cliente@yugen.test";
 const PASSWORD = "contraseña-segura-1";
+const PRIVACY_NOTICE_VERSION = "2026-12-09";
 
 function tokenFrom(text) {
   const match = text.match(/token=([a-f0-9]{64})/);
@@ -44,13 +45,6 @@ async function post(path, body, headers) {
     headers: Object.assign({ "Content-Type": "application/json" }, headers || {}),
     body: JSON.stringify(body)
   });
-}
-
-async function registerAndVerify(email, password) {
-  await post("/cuenta/registro", { name: "Ana Prueba", email, password, privacyAccepted: true });
-  const token = tokenFrom(lastMailTo(email).text);
-  await post("/cuenta/verificar", { token });
-  return token;
 }
 
 before(async () => {
@@ -70,36 +64,41 @@ after(async () => {
 });
 
 test("el registro de un correo ya existente muestra alerta explícita (409)", async () => {
-  const first = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true });
-  const second = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true });
+  const first = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true, privacyNoticeVersion: PRIVACY_NOTICE_VERSION });
+  const second = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true, privacyNoticeVersion: PRIVACY_NOTICE_VERSION });
   const body = await second.json();
-  assert.strictEqual(first.status, 202);
+  assert.strictEqual(first.status, 201);
   assert.strictEqual(second.status, 409);
   assert.match(body.error, /Ya existe una cuenta/);
 });
 
 test("el registro sin aceptar el aviso de privacidad responde 400", async () => {
-  const response = await post("/cuenta/registro", { name: "Ana", email: "sin-aviso@yugen.test", password: PASSWORD, privacyAccepted: false });
+  const response = await post("/cuenta/registro", { name: "Ana", email: "sin-aviso@yugen.test", password: PASSWORD, privacyAccepted: false, privacyNoticeVersion: PRIVACY_NOTICE_VERSION });
   assert.strictEqual(response.status, 400);
 });
 
-test("el correo de confirmación contiene un enlace con token y no contiene la contraseña", async () => {
-  const message = lastMailTo("nuevo@yugen.test");
-  assert.ok(tokenFrom(message.text));
-  assert.ok(message.text.includes(PASSWORD) === false);
+test("el registro rechaza una versión antigua del aviso", async () => {
+  const response = await post("/cuenta/registro", {
+    name: "Ana", email: "aviso-antiguo@yugen.test", password: PASSWORD,
+    privacyAccepted: true, privacyNoticeVersion: "2026-11-01"
+  });
+  assert.strictEqual(response.status, 400);
 });
 
-test("sin correo confirmado no se puede iniciar sesión de cliente", async () => {
+test("el registro crea una cuenta activa sin enviar correo de confirmación", async () => {
+  const customer = await Customer.findOne({ email: "nuevo@yugen.test" });
+  assert.ok(customer.emailVerifiedAt instanceof Date);
+  assert.strictEqual(lastMailTo("nuevo@yugen.test"), undefined);
+});
+
+test("una cuenta recién creada puede iniciar sesión sin confirmar el correo", async () => {
   const response = await post("/cuenta/entrar", { email: "nuevo@yugen.test", password: PASSWORD });
-  assert.strictEqual(response.status, 403);
+  assert.strictEqual(response.status, 200);
 });
 
-test("un enlace de confirmación válido verifica la cuenta y no sirve dos veces", async () => {
-  const token = tokenFrom(lastMailTo("nuevo@yugen.test").text);
-  const first = await post("/cuenta/verificar", { token });
-  const second = await post("/cuenta/verificar", { token });
-  assert.strictEqual(first.status, 200);
-  assert.strictEqual(second.status, 400);
+test("la ruta antigua de confirmación rechaza tokens inválidos", async () => {
+  const response = await post("/cuenta/verificar", { token: "token-invalido" });
+  assert.strictEqual(response.status, 400);
 });
 
 test("un token con formato incorrecto responde 400 sin consultar la base", async () => {
@@ -117,7 +116,12 @@ test("el inicio de sesión de cliente entrega cookie propia y token CSRF", async
   assert.ok(body.csrfToken);
 });
 
-test("una clave incorrecta responde 401 con intentos restantes y el mismo mensaje para correo inexistente", async () => {
+test("varios errores de contraseña no bloquean el acceso por correo", async () => {
+  const attempts = await Promise.all(Array.from({ length: 7 }, () => post("/cuenta/entrar", { email: "nuevo@yugen.test", password: "clave-mala-123456" })));
+  assert.ok(attempts.every((response) => response.status === 401));
+});
+
+test("una clave incorrecta responde 401 sin exponer un contador de intentos", async () => {
   const wrong = await post("/cuenta/entrar", { email: "nuevo@yugen.test", password: "clave-mala-123456" });
   const unknown = await post("/cuenta/entrar", { email: "no-existe@yugen.test", password: "clave-mala-123456" });
   const a = await wrong.json();
@@ -125,7 +129,7 @@ test("una clave incorrecta responde 401 con intentos restantes y el mismo mensaj
   assert.strictEqual(wrong.status, 401);
   assert.strictEqual(unknown.status, 404);
   assert.match(b.error, /No encontramos una cuenta/);
-  assert.ok(typeof a.remainingAttempts === "number");
+  assert.strictEqual(a.remainingAttempts, undefined);
 });
 
 test("recuperar contraseña responde igual para correo registrado y no registrado", async () => {
@@ -140,6 +144,7 @@ test("recuperar contraseña responde igual para correo registrado y no registrad
 test("restablecer contraseña cierra las sesiones anteriores y el enlace es de un solo uso", async () => {
   const session = await post("/cuenta/entrar", { email: "nuevo@yugen.test", password: PASSWORD });
   const oldCookie = session.headers.getSetCookie()[0].split(";")[0];
+  await post("/cuenta/recuperar", { email: "nuevo@yugen.test" });
   const token = tokenFrom(lastMailTo("nuevo@yugen.test").text);
 
   const reset = await post("/cuenta/restablecer", { token, password: "nueva-clave-segura-2" });

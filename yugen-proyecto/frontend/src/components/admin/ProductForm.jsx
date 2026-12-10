@@ -117,10 +117,6 @@ export default function ProductForm({ product, worksState, categoriesState, onSa
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (draft.work === "") {
-      setError("Selecciona una obra antes de guardar.");
-      return;
-    }
     setSending(true);
     setError("");
     try {
@@ -178,7 +174,7 @@ export default function ProductForm({ product, worksState, categoriesState, onSa
             required
             disabled={worksReady === false}
           >
-            <option value="">{worksReady ? "Selecciona una obra" : "Cargando obras…"}</option>
+            <option value="">{worksReady ? "Sin obra · selección general" : "Cargando obras…"}</option>
             {works.map((work) => (
               <option key={work._id} value={work._id}>{work.title}</option>
             ))}

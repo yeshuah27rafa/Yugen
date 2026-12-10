@@ -1,11 +1,10 @@
 // pages/cuenta/CuentaEntrar.jsx
-// Inicio de sesión de cliente con contador de intentos y bloqueo visible.
+// Inicio de sesión de cliente con mensajes de error claros.
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { clienteGet, clientePost, setCustomerCsrfToken } from "../../api/client.js";
 import PasswordField from "../../components/cuenta/PasswordField.jsx";
 import { syncCartAfterLogin } from "../../utils/cartSync.js";
-import LoginAttemptsNotice from "../../components/cuenta/LoginAttemptsNotice.jsx";
 import BackLink from "../../components/layout/BackLink.jsx";
 
 export default function CuentaEntrar() {
@@ -14,7 +13,6 @@ export default function CuentaEntrar() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const [attempts, setAttempts] = useState({ remainingAttempts: undefined, retryAfterSeconds: 0 });
 
   useEffect(() => {
     let active = true;
@@ -50,10 +48,6 @@ export default function CuentaEntrar() {
       navigate(destination, { replace: true });
     } catch (failure) {
       setError(failure.message);
-      setAttempts({
-        remainingAttempts: failure.data ? failure.data.remainingAttempts : undefined,
-        retryAfterSeconds: failure.data && failure.data.retryAfterSeconds ? failure.data.retryAfterSeconds : 0
-      });
       setSending(false);
     }
   }
@@ -76,7 +70,6 @@ export default function CuentaEntrar() {
           <Link className="link-button" to="/cuenta/recuperar">Olvidé mi contraseña</Link>
         </div>
         <p className="status status--error" role="alert">{error}</p>
-        <LoginAttemptsNotice remainingAttempts={attempts.remainingAttempts} retryAfterSeconds={attempts.retryAfterSeconds} />
       </form>
       <p className="status">¿No tienes cuenta? <Link className="link-button" to="/cuenta/registro">Crear cuenta</Link></p>
     </section>

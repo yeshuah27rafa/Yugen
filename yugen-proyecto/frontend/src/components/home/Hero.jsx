@@ -61,7 +61,11 @@ export default function Hero({ products }) {
         <h1 id="hero-title" className="hero__title">Piezas elegidas por una razón.</h1>
         <p className="hero__lead">Pines, mangas, figuras y mousepads ligados a obras concretas, con la razón escrita junto a cada uno.</p>
         <div className="hero__actions">
-          <Link className="button" to="/catalogo">Ver el catálogo</Link>
+          <span className="hero__catalog-cta">
+            <span className="hero__catalog-hint hero__catalog-hint--top" aria-hidden="true">¿Primera vez?</span>
+            <Link className="button" to="/catalogo">Ver el catálogo</Link>
+            <span className="hero__catalog-hint hero__catalog-hint--bottom" aria-hidden="true">Haz clic aquí</span>
+          </span>
           <Link className="text-link" to="/#manifiesto">Cómo elegimos</Link>
         </div>
       </div>
@@ -85,7 +89,7 @@ export default function Hero({ products }) {
             <div key={product.name} className={`plate ${plate.cls}`} aria-hidden="true">{inner}</div>
           );
         })}
-        <p className="hero__vertical micro" aria-hidden="true">Una sensación difícil de explicar</p>
+        <p className="hero__vertical micro" aria-hidden="true">Una sensación difícil<br />de explicar</p>
       </div>
     </section>
   );

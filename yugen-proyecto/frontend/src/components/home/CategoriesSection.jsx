@@ -46,6 +46,9 @@ export default function CategoriesSection({ state }) {
       ) : (
         <p className="status categories-empty">Las categorías aparecerán aquí cuando estén configuradas desde administración.</p>
       )}
+      {!isLoading && categories.length > 0 ? (
+        <p className="cats__scroll-hint" aria-hidden="true">Desplaza aquí <span>→</span></p>
+      ) : null}
     </section>
   );
 }

@@ -9,6 +9,8 @@ const workSchema = new mongoose.Schema({
   synopsis: { type: String, default: "" },
   cover: { type: String, default: "" },
   sortOrder: { type: Number, default: 0 },
+  // Orden independiente de la portada para las estanterías del catálogo. null = automático.
+  catalogOrder: { type: Number, min: 0, max: 9999, default: null },
   showOnHome: { type: Boolean, default: true }
 }, { timestamps: true });
 

@@ -34,7 +34,7 @@ router.post("/products", asyncHandler(async (req, res) => {
   if (result.errors.length > 0) {
     return res.status(400).json({ error: result.errors.join(" ") });
   }
-  const workExists = await Work.exists({ _id: result.data.work });
+  const workExists = result.data.work ? await Work.exists({ _id: result.data.work }) : true;
   if (workExists === null) {
     return res.status(400).json({ error: "La obra seleccionada no existe." });
   }
@@ -61,7 +61,7 @@ router.put("/products/:id", asyncHandler(async (req, res) => {
   if (result.errors.length > 0) {
     return res.status(400).json({ error: result.errors.join(" ") });
   }
-  const workExists = await Work.exists({ _id: result.data.work });
+  const workExists = result.data.work ? await Work.exists({ _id: result.data.work }) : true;
   if (workExists === null) {
     return res.status(400).json({ error: "La obra seleccionada no existe." });
   }
@@ -253,7 +253,7 @@ router.put("/obras/:id", asyncHandler(async (req, res) => {
   const current = mongoose.isValidObjectId(req.params.id) ? await Work.findById(req.params.id) : null;
   if (current === null) return res.status(404).json({ error: "Obra no encontrada." });
   const updated = await ops.updateWork(req.params.id, req.body);
-  const workFields = ["title", "slug", "year", "synopsis", "cover", "sortOrder", "showOnHome"];
+  const workFields = ["title", "slug", "year", "synopsis", "cover", "sortOrder", "catalogOrder", "showOnHome"];
   const changes = createAuditChanges(current, updated, workFields);
   if (changes.length > 0) {
     const fields = changes.map((change) => change.field);

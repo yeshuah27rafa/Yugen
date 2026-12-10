@@ -34,7 +34,7 @@ const sensitiveLimiter = rateLimit({
   message: { error: "Demasiadas solicitudes. Espera unos minutos e intenta de nuevo." }
 });
 
-// Inicio de sesión de cliente: fallos por IP y por par IP-correo; solo cuentan los fallos.
+// Inicio de sesión de cliente: límite general por IP; solo cuentan los fallos.
 const loginIpLimiter = rateLimit({
   windowMs: WINDOW_MS,
   limit: 30,
@@ -44,21 +44,7 @@ const loginIpLimiter = rateLimit({
   message: { error: "Demasiados intentos desde esta conexión. Espera 15 minutos." }
 });
 
-const loginPairLimiter = rateLimit({
-  windowMs: WINDOW_MS,
-  limit: readConfig().loginMaxAttempts,
-  standardHeaders: true,
-  legacyHeaders: false,
-  skipSuccessfulRequests: true,
-  keyGenerator: (req) => `${req.ip}|${String(req.body.email || "").trim().toLowerCase()}`,
-  handler: (req, res) => {
-    const retryAfterSeconds = Math.max(1, Math.ceil((req.rateLimit.resetTime.getTime() - Date.now()) / 1000));
-    return res.status(429).json({
-      error: "Demasiados intentos fallidos con este correo. Espera antes de volver a intentarlo.",
-      retryAfterSeconds
-    });
-  }
-});
+
 
 // Emite la cookie de sesión de cliente y devuelve el token CSRF para la página.
 function issueCustomerSession(res, customer) {
@@ -72,15 +58,16 @@ function issueCustomerSession(res, customer) {
   return csrfToken;
 }
 
-// Respuesta de registro idéntica exista o no el correo.
+// Registro directo: la cuenta queda disponible para iniciar sesión al crearse.
 router.post("/registro", sensitiveLimiter, honeypot, asyncHandler(async (req, res) => {
   await customerService.register({
     name: req.body.name,
     email: req.body.email,
     password: req.body.password,
-    privacyAccepted: req.body.privacyAccepted
+    privacyAccepted: req.body.privacyAccepted,
+    privacyNoticeVersion: req.body.privacyNoticeVersion
   });
-  return res.status(202).json({ message: "Si el correo es válido, te enviamos un enlace para confirmar tu cuenta." });
+  return res.status(201).json({ message: "Tu cuenta se creó correctamente. Ya puedes iniciar sesión." });
 }));
 
 router.post("/verificar", asyncHandler(async (req, res) => {
@@ -88,18 +75,10 @@ router.post("/verificar", asyncHandler(async (req, res) => {
   return res.json({ ok: true, message: "Tu correo fue confirmado. Ya puedes iniciar sesión." });
 }));
 
-router.post("/entrar", loginIpLimiter, loginPairLimiter, asyncHandler(async (req, res) => {
-  try {
-    const customer = await customerService.login(req.body.email, req.body.password);
-    const csrfToken = issueCustomerSession(res, customer);
-    return res.json({ name: customer.name, email: customer.email, csrfToken });
-  } catch (error) {
-    if (error.status === 401) {
-      const remainingAttempts = req.rateLimit ? Math.max(0, req.rateLimit.remaining) : undefined;
-      return res.status(401).json({ error: error.message, remainingAttempts });
-    }
-    throw error;
-  }
+router.post("/entrar", loginIpLimiter, asyncHandler(async (req, res) => {
+  const customer = await customerService.login(req.body.email, req.body.password);
+  const csrfToken = issueCustomerSession(res, customer);
+  return res.json({ name: customer.name, email: customer.email, csrfToken });
 }));
 
 router.get("/me", requireCustomer, (req, res) => {

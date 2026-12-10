@@ -42,8 +42,9 @@ function validateProduct(body) {
   data.category = text(body.category);
   if (data.category.length > 40 || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.category) === false) errors.push("La categoría no es válida.");
 
-  data.work = text(body.work);
-  if (mongoose.isValidObjectId(data.work) === false) errors.push("Selecciona una obra.");
+  const workId = text(body.work);
+  data.work = workId === "" ? null : workId;
+  if (data.work !== null && mongoose.isValidObjectId(data.work) === false) errors.push("La obra seleccionada no es válida.");
 
   // Precio vacío significa "consultar": se guarda como null.
   const rawPrice = body.price === null || body.price === undefined ? "" : String(body.price).trim();
