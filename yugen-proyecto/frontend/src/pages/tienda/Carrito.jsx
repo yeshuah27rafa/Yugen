@@ -111,17 +111,33 @@ export default function Carrito() {
                 </div>
                 <div className="cart-line__actions">
                   {line.missing ? null : (
-                    <label className="field">
-                      Cantidad
-                      <input
-                        type="number"
-                        min="1"
-                        max="10"
-                        value={line.quantity}
-                        aria-label={`Cantidad de ${line.name}`}
-                        onChange={(event) => setCartQuantity(line.productId, Number(event.target.value))}
-                      />
-                    </label>
+                    <div className="cart-quantity">
+                      <span className="cart-quantity__label">Cantidad</span>
+                      <div className="cart-quantity__controls">
+                        <button
+                          type="button"
+                          aria-label={`Restar una unidad de ${line.name}`}
+                          disabled={line.quantity <= 1}
+                          onClick={() => setCartQuantity(line.productId, line.quantity - 1)}
+                        >−</button>
+                        <input
+                          type="number"
+                          min="1"
+                          max="10"
+                          value={line.quantity}
+                          aria-label={`Cantidad de ${line.name}`}
+                          onChange={(event) => {
+                            if (event.target.value !== "") setCartQuantity(line.productId, Number(event.target.value));
+                          }}
+                        />
+                        <button
+                          type="button"
+                          aria-label={`Sumar una unidad de ${line.name}`}
+                          disabled={line.quantity >= 10}
+                          onClick={() => setCartQuantity(line.productId, line.quantity + 1)}
+                        >+</button>
+                      </div>
+                    </div>
                   )}
                   <button className="link-button link-button--danger" type="button" onClick={() => removeFromCart(line.productId)}>Quitar</button>
                 </div>
