@@ -89,7 +89,7 @@ export default function Hero({ products }) {
             <div key={product.name} className={`plate ${plate.cls}`} aria-hidden="true">{inner}</div>
           );
         })}
-        <p className="hero__vertical micro" aria-hidden="true">Una sensación difícil de explicar</p>
+        <p className="hero__vertical micro" aria-hidden="true">Una sensación difícil<br />de explicar</p>
       </div>
     </section>
   );
