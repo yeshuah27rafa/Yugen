@@ -112,6 +112,11 @@ test("el inicio de sesión de cliente entrega cookie propia y token CSRF", async
   assert.ok(body.csrfToken);
 });
 
+test("varios errores de contraseña no bloquean el acceso por correo", async () => {
+  const attempts = await Promise.all(Array.from({ length: 7 }, () => post("/cuenta/entrar", { email: "nuevo@yugen.test", password: "clave-mala-123456" })));
+  assert.ok(attempts.every((response) => response.status === 401));
+});
+
 test("una clave incorrecta responde 401 con intentos restantes y el mismo mensaje para correo inexistente", async () => {
   const wrong = await post("/cuenta/entrar", { email: "nuevo@yugen.test", password: "clave-mala-123456" });
   const unknown = await post("/cuenta/entrar", { email: "no-existe@yugen.test", password: "clave-mala-123456" });
