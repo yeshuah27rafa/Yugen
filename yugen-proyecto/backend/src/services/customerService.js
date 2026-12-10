@@ -9,7 +9,7 @@ const { readConfig } = require("../config/env");
 
 const BCRYPT_COST = 12;
 const RESET_HOURS = 1;
-const PRIVACY_NOTICE_VERSION = "2026-11-01";
+const PRIVACY_NOTICE_VERSION = "2026-12-09";
 const EXISTING_ACCOUNT_MESSAGE = "Ya existe una cuenta con este correo. Inicia sesión o recupera tu contraseña.";
 
 // Hash ficticio para comparar tiempos cuando el correo no existe y la respuesta no tarda menos.
@@ -35,7 +35,9 @@ function validateRegistration(input) {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) === false || email.length > 254) errors.push("El correo no es válido.");
   if (password.length < 10 || password.length > 128) errors.push("La contraseña debe tener entre 10 y 128 caracteres.");
   if (password.toLowerCase() === email) errors.push("La contraseña no puede ser igual al correo.");
-  if (input.privacyAccepted !== true) errors.push("Debes aceptar el aviso de privacidad para crear la cuenta.");
+  if (input.privacyAccepted !== true || input.privacyNoticeVersion !== PRIVACY_NOTICE_VERSION) {
+    errors.push("Debes aceptar la versión vigente del aviso de privacidad y las condiciones de uso para crear la cuenta.");
+  }
   return errors;
 }
 
