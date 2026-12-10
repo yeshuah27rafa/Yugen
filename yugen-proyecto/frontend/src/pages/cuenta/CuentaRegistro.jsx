@@ -1,13 +1,15 @@
 // pages/cuenta/CuentaRegistro.jsx
 // Registro de cliente con aceptación explícita del aviso de privacidad y las condiciones de uso.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { apiPost } from "../../api/client.js";
+import { Link, useNavigate } from "react-router-dom";
+import { apiPost, clientePost, setCustomerCsrfToken } from "../../api/client.js";
+import { syncCartAfterLogin } from "../../utils/cartSync.js";
 import PasswordField from "../../components/cuenta/PasswordField.jsx";
 
 const PRIVACY_NOTICE_VERSION = "2026-12-09";
 
 export default function CuentaRegistro() {
+  const navigate = useNavigate();
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState({ text: "", exists: false });
@@ -39,16 +41,28 @@ export default function CuentaRegistro() {
     setError({ text: "", exists: false });
     setMessage("");
     try {
-      const response = await apiPost("/cuenta/registro", {
-        name: data.get("name"),
+      const credentials = {
         email: data.get("email"),
-        password: data.get("password"),
+        password: data.get("password")
+      };
+      await apiPost("/cuenta/registro", {
+        name: data.get("name"),
+        ...credentials,
         privacyAccepted: true,
         privacyNoticeVersion: PRIVACY_NOTICE_VERSION
       });
-      form.reset();
-      setPrivacyAccepted(false);
-      setMessage(response.message);
+      try {
+        const session = await clientePost("/cuenta/entrar", credentials);
+        setCustomerCsrfToken(session.csrfToken);
+        await syncCartAfterLogin();
+        form.reset();
+        setPrivacyAccepted(false);
+        navigate("/cuenta", { replace: true });
+      } catch (loginFailure) {
+        form.reset();
+        setPrivacyAccepted(false);
+        setMessage("Tu cuenta se creó correctamente, pero no pudimos iniciar tu sesión automáticamente. Puedes entrar con el correo y la contraseña que acabas de registrar.");
+      }
     } catch (failure) {
       setError({ text: failure.message, exists: failure.status === 409 });
     } finally {
