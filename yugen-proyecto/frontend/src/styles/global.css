@@ -3015,7 +3015,7 @@ html { scroll-behavior: smooth; }
 .manifesto-work__synopsis { text-align: justify; text-justify: inter-word; }
 @media (max-width: 560px) {
   /* El texto de apertura conserva su titular y gana algo de aire en el párrafo. */
-  .manifesto-page__head > p:last-child { font-size: 13px; line-height: 1.58; }
+  .manifesto-page__intro { font-size: 13px; line-height: 1.58; }
   /* Centrado dentro del eje vertical del collage, sin cambiar el salto de línea. */
   .hero__vertical { text-align: center; }
 }
