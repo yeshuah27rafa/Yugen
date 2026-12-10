@@ -50,6 +50,18 @@ export default function Header({ works, categories, cartCount, onOpenCart, wishl
   }
   function hoverKeep() { clearTimeout(closeTimer.current); }
   function toggle(name) { setOpen((current) => (current === name ? null : name)); }
+  function handlePreviewNavigation(event, name, destination) {
+    if (window.matchMedia("(hover: hover)").matches) return;
+    event.preventDefault();
+    if (open === name) {
+      setOpen(null);
+      navigate(destination);
+      return;
+    }
+    setMenuSection(null);
+    setOpen(name);
+  }
+
   function toggleMenuSection(name, destination) {
     if (menuSection === name) { navigate(destination); return; }
     setMenuSection(name);
@@ -94,8 +106,8 @@ export default function Header({ works, categories, cartCount, onOpenCart, wishl
       <header className="site-header">
         <nav className="nav nav--left" aria-label="Principal">
           <span className="nav-split">
-            <Link className="nav-link nav-link--first" to="/catalogo" onMouseEnter={() => hoverOpen("shop")} onMouseLeave={hoverLeave}>Catálogo</Link>
-            <Link className="nav-link" to="/colecciones" onMouseEnter={() => hoverOpen("col")} onMouseLeave={hoverLeave} onFocus={() => setOpen("col")}>Colecciones</Link>
+            <Link className="nav-link nav-link--first" to="/catalogo" aria-expanded={open === "shop"} aria-controls="panel-shop" onClick={(event) => handlePreviewNavigation(event, "shop", "/catalogo")} onMouseEnter={() => hoverOpen("shop")} onMouseLeave={hoverLeave} onFocus={() => setOpen("shop")}>Catálogo</Link>
+            <Link className="nav-link" to="/colecciones" aria-expanded={open === "col"} aria-controls="panel-col" onClick={(event) => handlePreviewNavigation(event, "col", "/colecciones")} onMouseEnter={() => hoverOpen("col")} onMouseLeave={hoverLeave} onFocus={() => setOpen("col")}>Colecciones</Link>
             <Link className="nav-link nav-link--editorial" to="/manifiesto">Por qué existe Yugen</Link>
           </span>
           <button type="button" className="nav-link nav-menu" aria-expanded={open === "menu"} aria-controls="panel-menu" onClick={() => toggle("menu")}>

@@ -2380,3 +2380,192 @@ html { scroll-behavior: smooth; }
   .section--pick .pick .product-card { transform: scale(.985); }
   .menu-accordion__trigger { font-size: 18px; }
 }
+
+
+/* Refinamiento global de experiencia — segunda ronda, diciembre 2026. */
+
+/* El wordmark queda centrado respecto al viewport, sin compensaciones tipográficas laterales. */
+.site-header { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+.nav--left, .nav--right { min-width: 0; }
+.wordmark { justify-self: center; padding-left: 0; white-space: nowrap; }
+
+/* La indicación de primera visita enmarca el CTA sin invadir "Cómo elegimos". */
+.hero__catalog-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 18px 0 22px;
+}
+.hero__catalog-hint {
+  position: absolute;
+  z-index: 5;
+  white-space: nowrap;
+  padding: 5px 8px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 700 8px var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  box-shadow: 3px 4px 0 rgba(0,0,0,.24);
+  pointer-events: none;
+}
+.hero__catalog-hint--top { left: 0; bottom: calc(100% + 5px); transform: rotate(-2deg); }
+.hero__catalog-hint--bottom { right: 0; top: calc(100% + 5px); transform: rotate(1.5deg); }
+.hero__catalog-hint::before { content: ""; position: absolute; width: 7px; height: 7px; background: var(--gold); }
+.hero__catalog-hint--top::before { left: 8px; bottom: -4px; clip-path: polygon(0 0,100% 0,0 100%); }
+.hero__catalog-hint--bottom::before { right: 9px; top: -4px; clip-path: polygon(0 100%,100% 0,100% 100%); }
+
+/* En la portada se conservan las tres piezas, pero se reduce la escala para que respiren en móvil. */
+@media (max-width: 1000px) {
+  .hero__title { max-width: 12ch; font-size: clamp(42px,6vw,72px); }
+  .hero__lead { max-width: 46ch; font-size: 15px; line-height: 1.6; }
+  .hero__copy { gap: 16px; }
+  .hero__stage { min-height: 350px; }
+  .plate--a { width: 48%; right: 12%; }
+  .plate--b { width: 31%; left: 5%; bottom: 5%; }
+  .plate--c { width: 25%; right: 4%; bottom: 3%; }
+  .plate--a, .plate--b, .plate--c { --d: 12; }
+}
+@media (max-width: 760px) {
+  .site-header { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+  .nav--left { justify-self: start; }
+  .nav--right { justify-self: end; }
+  .wordmark { justify-self: center; font-size: 18px; letter-spacing: .14em; }
+  .hero { row-gap: 12px; padding-top: 34px; padding-bottom: 28px; }
+  .hero__title { max-width: 11ch; font-size: clamp(38px,7vw,58px); line-height: .98; }
+  .hero__lead { max-width: 38ch; font-size: 14px; line-height: 1.55; }
+  .hero__stage { min-height: 310px; }
+  .plate--a { width: 46%; right: 12%; top: 1%; }
+  .plate--b { width: 29%; left: 5%; bottom: 4%; }
+  .plate--c { width: 24%; right: 4%; bottom: 2%; }
+  .plate__tag { bottom: 9px; left: -5px; padding: 3px 7px; font-size: 8px; letter-spacing: .08em; }
+  .hero__vertical { right: 0; font-size: 8px; }
+  .hero__catalog-cta { margin-block: 18px 22px; }
+  .hero__catalog-hint { font-size: 7px; padding: 5px 6px; }
+  .hero__catalog-hint--bottom { right: -3px; }
+}
+@media (max-width: 560px) {
+  .hero__stage { min-height: 285px; }
+  .hero__title { font-size: clamp(35px,8.4vw,46px); }
+  .hero__lead { font-size: 13px; max-width: 35ch; }
+  .plate--a { width: 48%; right: 10%; }
+  .plate--b { width: 30%; left: 4%; }
+  .plate--c { width: 24%; right: 3%; }
+  .hero__catalog-hint--bottom { right: -2px; }
+}
+
+/* Manifiesto: misma narrativa, menor escala tipográfica y menos altura entre bloques. */
+.manifesto-page { padding-top: 22px; }
+.manifesto-page__head { max-width: 900px; padding-block: clamp(38px,6vw,78px) clamp(24px,4vw,48px); }
+.manifesto-page__head h1 { max-width: 15ch; margin-top: 12px; font-size: clamp(36px,5.5vw,72px); line-height: 1.04; }
+.manifesto-page__head > p:last-child { max-width: 62ch; margin-top: 16px; font-size: clamp(15px,1.25vw,17px); line-height: 1.65; }
+.manifesto-page__opening { gap: clamp(24px,4vw,58px); padding-block: clamp(32px,4.5vw,60px); }
+.manifesto-page__opening-copy h2 { font-size: clamp(27px,3.5vw,44px); }
+.manifesto-page__opening-copy > p:last-child { font-size: 14px; line-height: 1.65; }
+.manifesto-guiding-flow { padding-inline: var(--gut); }
+.manifesto-page__statement { padding-block: clamp(34px,4.5vw,58px); gap: clamp(18px,3vw,42px); }
+.manifesto-page__statement-points { gap: 12px; }
+.manifesto-page__statement-points li { font-size: clamp(14px,1.1vw,16px); line-height: 1.55; }
+.manifesto-principles { padding-block: 12px clamp(36px,5vw,62px); }
+.manifesto-principles__head { margin-bottom: 22px; gap: 18px; }
+.manifesto-principles__head h2 { font-size: clamp(27px,3.5vw,42px); }
+.manifesto-principle { min-height: 0; padding-top: 18px; }
+.manifesto-principle h3 { font-size: clamp(21px,2vw,28px); }
+.manifesto-principle p { font-size: 13px; line-height: 1.6; }
+.manifesto-discover { padding-block: clamp(42px,6vw,76px); }
+.manifesto-discover__head { margin-bottom: 22px; gap: 20px; }
+.manifesto-discover__head h2 { font-size: clamp(29px,4vw,50px); }
+.manifesto-discover__head > p { font-size: 14px; line-height: 1.6; }
+.manifesto-work__copy { padding: 16px; gap: 9px; }
+.manifesto-work__copy h3 { font-size: clamp(18px,2vw,24px); }
+.manifesto-work__copy p { font-size: 12px; line-height: 1.55; }
+.manifesto-origin { gap: clamp(22px,4vw,48px); }
+.manifesto-origin__visual { min-height: 340px; }
+.manifesto-origin__copy h2 { font-size: clamp(27px,3.3vw,40px); margin-bottom: 16px; }
+.manifesto-origin__copy > p:not(.micro) { font-size: 14px; line-height: 1.65; margin-top: 11px; }
+.manifesto-origin__facets { margin-top: 18px; }
+.manifesto-origin__facets > div { grid-template-columns: minmax(112px,.55fr) 1fr; gap: 10px; padding: 10px 0; }
+.manifesto-origin__facets strong { font-size: 13px; }
+.manifesto-origin__copy .manifesto-origin__closing { margin-top: 17px; font-size: 15px; line-height: 1.55; }
+.manifesto-page__closing { padding-block: clamp(38px,5vw,64px); gap: 14px; }
+.manifesto-page__closing h2 { font-size: clamp(26px,3.6vw,42px); max-width: 22ch; }
+
+@media (max-width: 760px) {
+  .manifesto-page__head { padding-block: 34px 26px; }
+  .manifesto-page__head h1 { font-size: clamp(34px,6vw,48px); max-width: 17ch; }
+  .manifesto-page__opening { gap: 14px; padding-block: 30px; }
+  .manifesto-page__opening-copy h2 { font-size: clamp(26px,5vw,36px); }
+  .manifesto-page__opening-visual { min-height: 250px; }
+  .manifesto-page__statement { padding-block: 34px 28px; }
+  .manifesto-page__statement-points li { font-size: 14px; }
+  .manifesto-principles__head h2 { font-size: clamp(26px,5vw,36px); }
+  .manifesto-principle { padding-top: 14px; }
+  .manifesto-discover { padding-block: 38px; }
+  .manifesto-discover__head { margin-bottom: 18px; }
+  .manifesto-origin__visual { min-height: 300px; }
+  .manifesto-origin__copy h2 { font-size: clamp(26px,5vw,36px); }
+  .manifesto-page__closing { padding-block: 42px; }
+}
+@media (max-width: 560px) {
+  .manifesto-page__head h1 { font-size: clamp(31px,8vw,40px); }
+  .manifesto-page__head > p:last-child { font-size: 14px; }
+  .manifesto-page__opening-visual { min-height: 220px; }
+  .manifesto-page__piece { width: 27%; }
+  .manifesto-page__piece--2 { width: 32%; }
+  .manifesto-discover__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .manifesto-work__image { aspect-ratio: 5 / 4; }
+  .manifesto-work__copy { padding: 12px; }
+  .manifesto-work__copy > div { flex-direction: column; gap: 3px; }
+  .manifesto-work__copy h3 { font-size: 17px; }
+  .manifesto-work__copy p { font-size: 11px; }
+  .manifesto-origin__visual { min-height: 240px; }
+  .manifesto-origin__facets > div { grid-template-columns: 1fr; gap: 5px; }
+}
+
+/* Ficha: la consulta queda más cerca de la acción y las piezas relacionadas forman una banda horizontal. */
+.detail__info { gap: 15px; }
+.detail__title { font-size: clamp(30px,3.8vw,52px); line-height: 1.05; }
+.detail__description { font-size: 15px; line-height: 1.65; }
+.inquiry { padding: clamp(16px,2vw,22px); gap: 9px; }
+.inquiry h2 { font-size: 19px; }
+.inquiry__lead { font-size: 13px; line-height: 1.55; }
+.inquiry__form { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.inquiry__form input, .inquiry__form textarea, .inquiry__actions { min-width: 0; }
+.inquiry__form textarea, .inquiry__actions { grid-column: 1 / -1; }
+.inquiry__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.detail__related { margin-top: clamp(38px,5vw,64px); }
+.detail__related .section__head { margin-bottom: 18px; }
+.detail__related-track {
+  display: flex;
+  gap: clamp(12px,1.8vw,20px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 14px;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217,164,65,.38) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.detail__related-track > .product-card {
+  flex: 0 0 clamp(190px,22vw,250px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.detail__related-track .product-card__media { aspect-ratio: 4 / 4.6; }
+.detail__related-track .product-card__body { gap: 5px; padding-top: 9px; }
+.detail__related-track .product-card h3 { font-size: clamp(15px,1.4vw,18px); }
+.detail__related-track:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .inquiry__form { grid-template-columns: minmax(0,1fr); }
+  .inquiry__form textarea, .inquiry__actions { grid-column: 1; }
+  .detail__related-track { margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+  .detail__related-track > .product-card { flex-basis: 190px; }
+}
+@media (max-width: 560px) {
+  .detail__info { gap: 13px; }
+  .inquiry { padding: 15px; }
+  .inquiry__actions .button { width: 100%; text-align: center; }
+  .detail__related-track > .product-card { flex-basis: 164px; }
+}

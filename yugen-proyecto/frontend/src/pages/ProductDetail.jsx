@@ -62,6 +62,8 @@ export default function ProductDetail() {
             {inStock && item.stock > 0 ? ` · ${item.stock} disponibles` : ""}
           </p>
 
+          <ProductInquiry product={item} />
+
           {item.description ? <p className="detail__description">{item.description}</p> : null}
 
           {item.specs && item.specs.length > 0 ? (
@@ -84,7 +86,6 @@ export default function ProductDetail() {
 
           <AddToCartButton productId={item._id} availability={item.availability} />
           <WishlistToggle product={item} variant="inline" className="detail__wishlist-inline" />
-          <ProductInquiry product={item} />
         </div>
       </div>
 
@@ -96,7 +97,7 @@ export default function ProductDetail() {
           state={related}
           emptyText="Por ahora no hay otras piezas relacionadas."
           render={(items) => (
-            <div className="grid">
+            <div className="detail__related-track" role="region" aria-label="Desplaza horizontalmente para ver piezas cercanas" tabIndex={0}>
               {items.map((relatedItem) => (
                 <ProductCard key={relatedItem._id} product={relatedItem} />
               ))}
