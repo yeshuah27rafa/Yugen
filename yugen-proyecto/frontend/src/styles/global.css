@@ -2760,7 +2760,7 @@ html { scroll-behavior: smooth; }
 
 
 /* Ajustes solicitados tras la revisión móvil. */
-.hero__scroll-hint { display: none; }
+.cats__scroll-hint { display: none; }
 @media (max-width: 560px) {
   /* Menú y Buscar quedan juntos a la izquierda; la marca ya no compite con Buscar. */
   .site-header {
@@ -2789,11 +2789,16 @@ html { scroll-behavior: smooth; }
   .plate--b { width: 27%; left: 5%; bottom: 20%; }
   .plate--c { width: 21.5%; right: 4%; bottom: 23%; }
   .hero__vertical { top: 0; right: 1px; z-index: 4; font-size: 7px; }
-  .hero__scroll-hint {
-    position: absolute; left: 50%; bottom: -17px; transform: translateX(-50%);
-    display: inline-flex; align-items: center; gap: 8px;
-    color: var(--gold); font: 700 9px/1.2 var(--mono);
-    letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+}
+
+
+/* Guía táctil situada debajo del recorrido horizontal de categorías. */
+@media (max-width: 760px) {
+  .cats__scroll-hint {
+    display: flex; justify-content: center; align-items: center; gap: 9px;
+    margin-top: 2px; color: var(--gold);
+    font: 700 9px/1.2 var(--mono); letter-spacing: .14em;
+    text-transform: uppercase; white-space: nowrap;
   }
-  .hero__scroll-hint span { font-size: 17px; line-height: .8; }
+  .cats__scroll-hint span { font-size: 17px; line-height: .8; }
 }
