@@ -2573,28 +2573,40 @@ html { scroll-behavior: smooth; }
 
 /* Correcciones de la tercera revisión: cabecera, CTA, portada y colecciones táctiles. */
 
-/* Reservar espacio real para la marca y evitar que compita con los controles laterales. */
-.site-header { position: relative; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
-.site-header > .wordmark { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 1; }
-.nav--left, .nav--right { position: relative; z-index: 2; min-width: 0; }
+/* Tres columnas reales: la marca ocupa su propia celda y nunca se monta sobre la navegación. */
+.site-header {
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  column-gap: clamp(4px,1vw,16px);
+}
+.site-header > .wordmark {
+  position: relative; inset: auto; transform: none; z-index: auto;
+  justify-self: center; min-width: max-content; white-space: nowrap;
+}
+.nav--left, .nav--right { position: static; min-width: 0; max-width: 100%; }
 .nav--left { justify-self: start; }
-.nav--right { justify-self: end; }
+.nav--right { justify-self: end; gap: clamp(0px,.3vw,6px); }
 .nav-link { white-space: nowrap; }
 @media (max-width: 1120px) {
   .nav-link--editorial { display: none; }
-  .nav-link { padding-inline: 7px; letter-spacing: .09em; }
-  .wordmark { font-size: 19px; letter-spacing: .14em; }
+  .nav-link { padding-inline: 6px; letter-spacing: .07em; }
+  .wordmark { font-size: 18px; letter-spacing: .12em; }
 }
 @media (max-width: 940px) {
   .nav--right > a[href="/cuenta"] { display: none; }
   .nav-wishlist__label { display: none; }
 }
 @media (max-width: 760px) {
-  .site-header { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
-  .site-header > .wordmark { left: 50%; }
+  .site-header { column-gap: 2px; padding-inline: 8px; }
   .nav--left, .nav--right { max-width: 100%; }
   .nav--right { gap: 0; }
-  .nav-link { padding-inline: 6px; font-size: 10px; letter-spacing: .06em; }
+  .nav-link { padding-inline: 5px; font-size: 10px; letter-spacing: .045em; }
+  .wordmark { font-size: 17px; letter-spacing: .1em; }
+}
+@media (max-width: 380px) {
+  .nav-wishlist { display: none; }
+  .site-header { padding-inline: 6px; }
+  .nav-link { padding-inline: 4px; font-size: 9px; }
+  .wordmark { font-size: 16px; }
 }
 
 /* CTA: Primera vez es una etiqueta breve; Haz clic aquí tiene presencia de segunda llamada. */
@@ -2602,11 +2614,16 @@ html { scroll-behavior: smooth; }
 .hero__catalog-hint { letter-spacing: .055em; }
 .hero__catalog-hint--top {
   left: 0; right: auto; bottom: calc(100% + 9px); top: auto;
-  padding: 0; background: transparent; color: var(--cream); box-shadow: none;
-  font: 700 11px/1.25 var(--mono); letter-spacing: .08em;
-  transform: none; white-space: nowrap;
+  width: max-content; max-width: none; padding: 5px 8px;
+  background: var(--gold); color: var(--ink);
+  box-shadow: 3px 4px 0 rgba(0,0,0,.24);
+  font: 700 10px/1.2 var(--mono); letter-spacing: .07em;
+  transform: rotate(-2deg); white-space: nowrap;
 }
-.hero__catalog-hint--top::before { display: none; }
+.hero__catalog-hint--top::before {
+  display: block; left: 8px; bottom: -4px; width: 7px; height: 7px;
+  background: var(--gold); clip-path: polygon(0 0,100% 0,0 100%);
+}
 .hero__catalog-hint--bottom {
   right: 0; top: calc(100% + 9px); left: auto;
   padding: 9px 12px; background: var(--gold); color: var(--ink);
@@ -2618,7 +2635,7 @@ html { scroll-behavior: smooth; }
 .hero__actions { column-gap: 34px; row-gap: 30px; }
 @media (max-width: 760px) {
   .hero__catalog-cta { margin-block: 24px 34px; }
-  .hero__catalog-hint--top { font-size: 10px; }
+   .hero__catalog-hint--top { font-size: 9px; padding: 5px 7px; }
   .hero__catalog-hint--bottom { right: 0; font-size: 10px; padding: 9px 11px; }
   .hero__actions { column-gap: 30px; row-gap: 34px; }
 }
@@ -2634,11 +2651,11 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 760px) {
   .hero__stage { min-height: 325px; }
-  .plate--c { bottom: 9%; }
+   .plate--c { bottom: 14%; }
 }
 @media (max-width: 560px) {
   .hero__stage { min-height: 300px; }
-  .plate--c { bottom: 10%; }
+   .plate--c { bottom: 16%; }
 }
 
 /* En la ficha de una colección, las piezas se recorren horizontalmente en móvil y tablet. */
@@ -2695,4 +2712,48 @@ html { scroll-behavior: smooth; }
   .collection-products .section__head { display: block; }
   .collection-products .section__head > p { margin-top: 8px; }
   .collection-products__track > .product-card { flex-basis: 68vw; }
+}
+
+
+/* Índice de colecciones: en móvil, cada obra es una estantería independiente. */
+.collections-index__mobile-shelves { display: none; }
+@media (max-width: 760px) {
+  .collections-index { padding-top: 18px; }
+  .collections-index__head { min-height: 0; padding-block: 48px 36px; }
+  .collections-index__head h1 { max-width: 12ch; font-size: clamp(38px,8vw,58px); }
+  .collections-index__head > p:not(.micro) { margin-top: 16px; font-size: 14px; line-height: 1.6; }
+  .collections-index__folio { margin-top: 24px; }
+  .collections-index__body { padding-block: 38px 64px; }
+  .collections-index__grid { display: none; }
+  .collections-index__mobile-shelves { display: block; }
+  .collections-index__shelves { display: grid; gap: 34px; }
+  .collections-index-shelf { min-width: 0; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .collections-index-shelf__head { display: grid; grid-template-columns: 92px minmax(0,1fr); align-items: center; gap: 14px; margin-bottom: 16px; }
+  .collections-index-shelf__cover { aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line-soft); background: var(--surface); }
+  .collections-index-shelf__cover img,
+  .collections-index-shelf__cover svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .collections-index-shelf__copy { min-width: 0; }
+  .collections-index-shelf__copy .micro { font-size: 8px; letter-spacing: .1em; }
+  .collections-index-shelf__copy h3 { margin-top: 5px; font: 700 clamp(21px,5vw,29px)/1.08 var(--serif); }
+  .collections-index-shelf__copy > p:not(.micro) { margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .collections-index-shelf__copy .text-link { display: inline-block; margin-top: 8px; font-size: 9px; }
+  .collections-index-shelf__track {
+    display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden;
+    margin-inline: calc(-1 * var(--gut)); padding: 2px var(--gut) 14px;
+    overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+    scroll-snap-type: x proximity; scrollbar-width: thin;
+    scrollbar-color: rgba(217,164,65,.38) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .collections-index-shelf__track > .product-card {
+    flex: 0 0 min(66vw,210px); min-width: 0; scroll-snap-align: start;
+  }
+  .collections-index-shelf__track .product-card__body { gap: 5px; padding-top: 8px; }
+  .collections-index-shelf__track .product-card h3 { font-size: 15px; }
+  .collections-index-shelf__track:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .collections-index-shelf__empty { padding: 10px 0; color: var(--muted); font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .collections-index-shelf__head { grid-template-columns: 78px minmax(0,1fr); gap: 12px; }
+  .collections-index-shelf__track > .product-card { flex-basis: 66vw; }
 }
