@@ -64,7 +64,8 @@ router.post("/registro", sensitiveLimiter, honeypot, asyncHandler(async (req, re
     name: req.body.name,
     email: req.body.email,
     password: req.body.password,
-    privacyAccepted: req.body.privacyAccepted
+    privacyAccepted: req.body.privacyAccepted,
+    privacyNoticeVersion: req.body.privacyNoticeVersion
   });
   return res.status(201).json({ message: "Tu cuenta se creó correctamente. Ya puedes iniciar sesión." });
 }));
