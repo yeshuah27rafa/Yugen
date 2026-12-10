@@ -2799,3 +2799,67 @@ html { scroll-behavior: smooth; }
   text-transform: uppercase; white-space: nowrap;
 }
 .cats__scroll-hint span { font-size: 27px; line-height: .8; }
+
+
+/* Nueva revisión: navegación de galería, exportación y composición editorial móvil. */
+
+/* Galería: gesto horizontal en táctil y controles discretos en escritorio. */
+.gallery__main { position: relative; touch-action: pan-y; }
+.gallery__arrows { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; pointer-events: none; }
+.gallery__arrow {
+  pointer-events: auto; display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid rgba(239,230,210,.32); border-radius: 50%;
+  color: var(--cream); background: rgba(12,9,16,.48); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); font: 400 30px/1 var(--sans);
+  cursor: pointer; opacity: .78; transition: opacity .2s, background .2s, transform .2s;
+}
+.gallery__arrow:hover, .gallery__arrow:focus-visible { opacity: 1; background: rgba(12,9,16,.78); transform: scale(1.06); }
+.gallery__arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (hover: none), (pointer: coarse) { .gallery__arrows { display: none; } }
+
+/* La frase vertical del collage sube apenas, sin cambiar su escala ni competir con las piezas. */
+@media (max-width: 560px) {
+  .hero__vertical { top: -2%; transform: translateY(-3px); }
+}
+
+/* El manifiesto respira más: jerarquía ligeramente menor y párrafos con más recorrido. */
+.manifesto h2 { max-width: 20ch; font-size: clamp(28px,4.1vw,60px); }
+.manifesto__lead { max-width: 62ch; font-size: 15.5px; line-height: 1.7; }
+.criteria { max-width: 700px; }
+.criteria div { grid-template-columns: 110px minmax(0,1fr); gap: 14px; padding: 13px 0; }
+.criteria dt { font-size: 11px; }
+.criteria dd { font-size: 13.5px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .manifesto h2 { max-width: 19ch; font-size: clamp(27px,5.2vw,40px); }
+  .manifesto__lead { max-width: 64ch; font-size: 14px; line-height: 1.65; }
+  .criteria dt { font-size: 9px; }
+  .criteria dd { font-size: 11px; line-height: 1.5; }
+}
+@media (max-width: 560px) {
+  .manifesto h2 { font-size: clamp(25px,6.5vw,33px); line-height: 1.08; margin-bottom: 16px; }
+  .manifesto__lead { font-size: 13px; line-height: 1.65; }
+  .criteria { margin-top: 20px; }
+  .criteria div { padding: 9px 6px; gap: 5px; }
+  .criteria dt { font-size: 8px; letter-spacing: .055em; }
+  .criteria dd { font-size: 9.5px; line-height: 1.45; }
+}
+
+/* Tres obras, tres posiciones: una a cada lado y la central ligeramente elevada. */
+@media (max-width: 560px) {
+  .manifesto-discover__grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: start;
+    gap: clamp(6px,2vw,11px);
+  }
+  .manifesto-work { min-width: 0; }
+  .manifesto-work:nth-child(2) { margin-top: 22px; }
+  .manifesto-work:nth-child(3) { margin-top: 8px; }
+  .manifesto-work__image { aspect-ratio: 4 / 5; }
+  .manifesto-work__number { top: 6px; left: 6px; padding: 3px 5px; font-size: 8px; }
+  .manifesto-work__copy { padding: 8px 7px; gap: 7px; }
+  .manifesto-work__copy > div { display: block; }
+  .manifesto-work__copy h3 { font-size: clamp(11px,3vw,14px); line-height: 1.12; overflow-wrap: anywhere; }
+  .manifesto-work__copy > div > span { display: block; margin-top: 4px; font-size: 8px; }
+  .manifesto-work__copy p { font-size: clamp(9px,2.35vw,10.5px); line-height: 1.4; overflow-wrap: anywhere; }
+  .manifesto-work__link { font-size: 8px; letter-spacing: .04em; line-height: 1.3; }
+}
