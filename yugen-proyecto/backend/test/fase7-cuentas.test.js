@@ -46,11 +46,6 @@ async function post(path, body, headers) {
   });
 }
 
-async function registerAndVerify(email, password) {
-  await post("/cuenta/registro", { name: "Ana Prueba", email, password, privacyAccepted: true });
-  return null;
-}
-
 before(async () => {
   mongo = await MongoMemoryServer.create();
   await mongoose.connect(mongo.getUri());
@@ -117,7 +112,7 @@ test("varios errores de contraseña no bloquean el acceso por correo", async () 
   assert.ok(attempts.every((response) => response.status === 401));
 });
 
-test("una clave incorrecta responde 401 con intentos restantes y el mismo mensaje para correo inexistente", async () => {
+test("una clave incorrecta responde 401 sin exponer un contador de intentos", async () => {
   const wrong = await post("/cuenta/entrar", { email: "nuevo@yugen.test", password: "clave-mala-123456" });
   const unknown = await post("/cuenta/entrar", { email: "no-existe@yugen.test", password: "clave-mala-123456" });
   const a = await wrong.json();
