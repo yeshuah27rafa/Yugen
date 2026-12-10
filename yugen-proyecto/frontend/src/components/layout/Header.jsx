@@ -174,7 +174,7 @@ export default function Header({ works, categories, cartCount, onOpenCart, wishl
           </li>
           <li className={menuSection === "manifesto" ? "is-expanded" : ""}>
             <button type="button" className="menu-accordion__trigger" aria-expanded={menuSection === "manifesto"} onClick={() => toggleMenuSection("manifesto", "/manifiesto")}><span>Por qué existe Yugen</span><span className="menu-accordion__mark" aria-hidden="true">{menuSection === "manifesto" ? "−" : "+"}</span></button>
-            {menuSection === "manifesto" ? <div className="menu-accordion__content"><p>Conoce el criterio detrás de cada pieza y lo que buscamos preservar.</p><Link className="menu-accordion__all" to="/manifiesto">Conoce nuestro manifiesto ↗</Link></div> : null}
+            {menuSection === "manifesto" ? <div className="menu-accordion__content"><p>Conoce el criterio detrás de cada pieza y lo que buscamos preservar.</p><Link className="menu-accordion__all" to="/manifiesto">Descubre qué nos mueve ↗</Link></div> : null}
           </li>
         </ul>
         <div className="menu-quicklinks"><Link to="/cuenta">Cuenta</Link><Link to="/favoritos">Deseos ({wishlistCount})</Link><Link to="/carrito">Carrito ({cartCount})</Link><Link to="/#contacto">Contacto</Link>{isAdmin ? <Link to="/admin">Administración</Link> : null}</div>
