@@ -73,7 +73,11 @@ export default function CuentaRegistro() {
               type="checkbox"
               required
               checked={privacyAccepted}
-              onChange={(event) => setPrivacyAccepted(event.target.checked)}
+              onClick={(event) => {
+                event.preventDefault();
+                setNoticeOpen(true);
+              }}
+              onChange={() => {}}
             />
             Acepto el Aviso de privacidad y las Condiciones de uso de Yugen.
           </label>
