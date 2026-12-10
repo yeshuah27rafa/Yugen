@@ -158,7 +158,7 @@ footer{margin-top:30px;color:var(--muted);font-size:12px}
 <p class="eyebrow">Yugen · Archivo personal</p><h1>Tu información, reunida.</h1>
 <p class="intro">Esta copia contiene los datos disponibles de tu cuenta, tus solicitudes y tu lista de deseos. Se generó en este dispositivo y puedes conservarla o imprimirla.</p>
 <section class="panel"><p class="eyebrow">01 · Perfil</p><h2>Datos de cuenta</h2>
-<dl><dt>Nombre</dt><dd>${escapeExport(data.profile?.name)}</dd><dt>Correo</dt><dd>${escapeExport(data.profile?.email)}</dd><dt>Cuenta creada</dt><dd>${escapeExport(date(data.profile?.createdAt))}</dd><dt>Correo confirmado</dt><dd>${escapeExport(date(data.profile?.emailVerifiedAt))}</dd></dl></section>
+<dl><dt>Nombre</dt><dd>${escapeExport(data.profile?.name)}</dd><dt>Correo</dt><dd>${escapeExport(data.profile?.email)}</dd><dt>Cuenta creada</dt><dd>${escapeExport(date(data.profile?.createdAt))}</dd></dl></section>
 <section class="panel"><p class="eyebrow">02 · Actividad</p><h2>Tus solicitudes</h2>${requestsHtml}</section>
 <section class="panel"><p class="eyebrow">03 · Colección personal</p><h2>Lista de deseos</h2>${wishlistHtml}</section>
 <footer>Yugen · Copia privada para uso personal. No incluye contraseñas ni tokens de sesión.</footer>
