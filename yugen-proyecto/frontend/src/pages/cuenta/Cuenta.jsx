@@ -95,16 +95,85 @@ export default function Cuenta() {
     }
   }
 
-  async function handleExport() {
+  function downloadExport(content, type, filename) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function escapeExport(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+  }
+
+  function buildReadableExport(data) {
+    const date = (value) => value ? new Date(value).toLocaleString("es-PA", { dateStyle: "medium", timeStyle: "short" }) : "No disponible";
+    const status = (value) => ({
+      nueva: "En revisión", contactado: "Contactado", aprobada: "Aprobada",
+      rechazada: "Rechazada", cancelada: "Cancelada", completada: "Completada"
+    }[value] || value || "Sin estado");
+    const delivery = (value) => ({
+      retiro: "Retiro", entrega_personal: "Entrega personal", envio_nacional: "Envío nacional"
+    }[value] || value || "No especificado");
+    const requestsHtml = (data.requests || []).length
+      ? data.requests.map((request) => `
+        <article class="request">
+          <div class="request-head"><strong>${escapeExport(request.code)}</strong><span>${escapeExport(status(request.status))}</span></div>
+          <p class="muted">${escapeExport(date(request.createdAt))} · ${escapeExport(delivery(request.deliveryMethod))}</p>
+          <ul>${(request.items || []).map((item) => `<li>${escapeExport(item.name)} <span>× ${escapeExport(item.quantity)}</span></li>`).join("")}</ul>
+        </article>`).join("")
+      : '<p class="empty">Todavía no hay solicitudes registradas.</p>';
+    const wishlistHtml = (data.wishlist || []).length
+      ? `<ul class="wishlist">${data.wishlist.map((item) => `<li><strong>${escapeExport(item.name)}</strong><span>${escapeExport(item.category || "Pieza")}</span></li>`).join("")}</ul>`
+      : '<p class="empty">No hay piezas guardadas en tu lista de deseos.</p>';
+
+    return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi archivo personal · Yugen</title>
+<style>
+:root{color-scheme:dark;--bg:#100c13;--panel:#1a1420;--line:#39303d;--text:#eee5d5;--muted:#b5a9b5;--gold:#d9a441}
+*{box-sizing:border-box}body{margin:0;padding:40px 20px;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+main{max-width:820px;margin:auto}.eyebrow{color:var(--gold);font:700 11px monospace;letter-spacing:.16em;text-transform:uppercase}
+h1{font:600 clamp(34px,7vw,58px)/1.05 Georgia,serif;margin:12px 0}h2{font:600 25px Georgia,serif;margin:0 0 16px}
+.intro{color:var(--muted);max-width:60ch;margin-bottom:34px}.panel{padding:24px;margin:18px 0;border:1px solid var(--line);background:var(--panel)}
+dl{display:grid;grid-template-columns:150px 1fr;gap:9px;margin:0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.request{padding:16px 0;border-top:1px solid var(--line)}.request-head{display:flex;justify-content:space-between;gap:12px}.request-head span{color:var(--gold)}
+.muted,.empty{color:var(--muted);font-size:13px}.request ul,.wishlist{padding-left:20px}.request li,.wishlist li{padding:4px 0}.request li span,.wishlist li span{color:var(--muted);margin-left:8px}
+footer{margin-top:30px;color:var(--muted);font-size:12px}
+@media(max-width:520px){body{padding:26px 14px}.panel{padding:17px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:9px}.request-head{align-items:flex-start;flex-direction:column;gap:2px}}
+@media print{body{background:#fff;color:#171217;padding:0}.panel{background:#fff;border-color:#ddd}.muted,dt,.empty,footer{color:#555}.request-head span,.eyebrow{color:#7b5410}}
+</style>
+</head>
+<body><main>
+<p class="eyebrow">Yugen · Archivo personal</p><h1>Tu información, reunida.</h1>
+<p class="intro">Esta copia contiene los datos disponibles de tu cuenta, tus solicitudes y tu lista de deseos. Se generó en este dispositivo y puedes conservarla o imprimirla.</p>
+<section class="panel"><p class="eyebrow">01 · Perfil</p><h2>Datos de cuenta</h2>
+<dl><dt>Nombre</dt><dd>${escapeExport(data.profile?.name)}</dd><dt>Correo</dt><dd>${escapeExport(data.profile?.email)}</dd><dt>Cuenta creada</dt><dd>${escapeExport(date(data.profile?.createdAt))}</dd><dt>Correo confirmado</dt><dd>${escapeExport(date(data.profile?.emailVerifiedAt))}</dd></dl></section>
+<section class="panel"><p class="eyebrow">02 · Actividad</p><h2>Tus solicitudes</h2>${requestsHtml}</section>
+<section class="panel"><p class="eyebrow">03 · Colección personal</p><h2>Lista de deseos</h2>${wishlistHtml}</section>
+<footer>Yugen · Copia privada para uso personal. No incluye contraseñas ni tokens de sesión.</footer>
+</main></body></html>`;
+  }
+
+  async function handleExport(format = "report") {
     try {
       const response = await clienteGet("/cuenta/datos");
-      const blob = new Blob([JSON.stringify(response, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "mis-datos-yugen.json";
-      link.click();
-      URL.revokeObjectURL(url);
+      if (format === "json") {
+        downloadExport(JSON.stringify(response, null, 2), "application/json;charset=utf-8", "mis-datos-yugen.json");
+        show("ok", "Tu copia de datos en JSON está lista.");
+      } else {
+        downloadExport(buildReadableExport(response), "text/html;charset=utf-8", "mi-archivo-personal-yugen.html");
+        show("ok", "Tu informe personal está listo. Puedes abrirlo sin conexión o imprimirlo.");
+      }
     } catch (failure) {
       show("error", failure.message);
     }
@@ -218,8 +287,11 @@ export default function Cuenta() {
         <section className="account-card account-card--export">
           <p className="micro">Tus datos</p>
           <h2>Exportar información</h2>
-          <p className="status">Descarga una copia de tus datos y de tus solicitudes.</p>
-          <div className="form-foot"><button className="btn-ghost" type="button" onClick={handleExport}>Descargar mis datos</button></div>
+          <p className="status">Obtén un informe legible para consultar o imprimir, o conserva la copia estructurada en JSON.</p>
+          <div className="form-foot">
+            <button className="button" type="button" onClick={() => handleExport("report")}>Descargar informe</button>
+            <button className="btn-ghost" type="button" onClick={() => handleExport("json")}>Descargar JSON</button>
+          </div>
         </section>
 
         <section className="account-card account-card--danger">
