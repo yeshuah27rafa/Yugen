@@ -164,16 +164,11 @@ footer{margin-top:30px;color:var(--muted);font-size:12px}
 </main></body></html>`;
   }
 
-  async function handleExport(format = "report") {
+  async function handleExport() {
     try {
       const response = await clienteGet("/cuenta/datos");
-      if (format === "json") {
-        downloadExport(JSON.stringify(response, null, 2), "application/json;charset=utf-8", "mis-datos-yugen.json");
-        show("ok", "Tu copia de datos en JSON está lista.");
-      } else {
-        downloadExport(buildReadableExport(response), "text/html;charset=utf-8", "mi-archivo-personal-yugen.html");
-        show("ok", "Tu informe personal está listo. Puedes abrirlo sin conexión o imprimirlo.");
-      }
+      downloadExport(buildReadableExport(response), "text/html;charset=utf-8", "mi-archivo-personal-yugen.html");
+      show("ok", "Tu informe personal está listo. Puedes abrirlo sin conexión o imprimirlo.");
     } catch (failure) {
       show("error", failure.message);
     }
@@ -287,10 +282,9 @@ footer{margin-top:30px;color:var(--muted);font-size:12px}
         <section className="account-card account-card--export">
           <p className="micro">Tus datos</p>
           <h2>Exportar información</h2>
-          <p className="status">Obtén un informe legible para consultar o imprimir, o conserva la copia estructurada en JSON.</p>
+          <p className="status">Descarga una copia legible de la información de tu cuenta, tus solicitudes y tu lista de deseos.</p>
           <div className="form-foot">
-            <button className="button" type="button" onClick={() => handleExport("report")}>Descargar informe</button>
-            <button className="btn-ghost" type="button" onClick={() => handleExport("json")}>Descargar JSON</button>
+            <button className="button" type="button" onClick={handleExport}>Descargar informe</button>
           </div>
         </section>
 
