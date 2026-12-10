@@ -28,6 +28,7 @@ let mailer;
 
 const EMAIL = "cliente@yugen.test";
 const PASSWORD = "contraseña-segura-1";
+const PRIVACY_NOTICE_VERSION = "2026-12-09";
 
 function tokenFrom(text) {
   const match = text.match(/token=([a-f0-9]{64})/);
@@ -63,8 +64,8 @@ after(async () => {
 });
 
 test("el registro de un correo ya existente muestra alerta explícita (409)", async () => {
-  const first = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true });
-  const second = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true });
+  const first = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true, privacyNoticeVersion: PRIVACY_NOTICE_VERSION });
+  const second = await post("/cuenta/registro", { name: "Ana Prueba", email: "nuevo@yugen.test", password: PASSWORD, privacyAccepted: true, privacyNoticeVersion: PRIVACY_NOTICE_VERSION });
   const body = await second.json();
   assert.strictEqual(first.status, 201);
   assert.strictEqual(second.status, 409);
@@ -72,7 +73,15 @@ test("el registro de un correo ya existente muestra alerta explícita (409)", as
 });
 
 test("el registro sin aceptar el aviso de privacidad responde 400", async () => {
-  const response = await post("/cuenta/registro", { name: "Ana", email: "sin-aviso@yugen.test", password: PASSWORD, privacyAccepted: false });
+  const response = await post("/cuenta/registro", { name: "Ana", email: "sin-aviso@yugen.test", password: PASSWORD, privacyAccepted: false, privacyNoticeVersion: PRIVACY_NOTICE_VERSION });
+  assert.strictEqual(response.status, 400);
+});
+
+test("el registro rechaza una versión antigua del aviso", async () => {
+  const response = await post("/cuenta/registro", {
+    name: "Ana", email: "aviso-antiguo@yugen.test", password: PASSWORD,
+    privacyAccepted: true, privacyNoticeVersion: "2026-11-01"
+  });
   assert.strictEqual(response.status, 400);
 });
 
