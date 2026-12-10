@@ -2760,7 +2760,6 @@ html { scroll-behavior: smooth; }
 
 
 /* Ajustes solicitados tras la revisión móvil. */
-.cats__scroll-hint { display: none; }
 @media (max-width: 560px) {
   /* Menú y Buscar quedan juntos a la izquierda; la marca ya no compite con Buscar. */
   .site-header {
@@ -2775,7 +2774,7 @@ html { scroll-behavior: smooth; }
   .site-header > .nav--right .nav-show-sm { display: inline-flex; grid-column: 2; grid-row: 1; }
   .site-header > .nav--right .nav-wishlist { grid-column: 4; grid-row: 1; }
   .site-header > .nav--right .nav-cart { grid-column: 5; grid-row: 1; }
-  .site-header .nav-link { padding-inline: 4px; font-size: 9px; letter-spacing: .035em; gap: 3px; }
+  .site-header .nav-link { padding-inline: 5px; font-size: 10px; letter-spacing: .04em; gap: 4px; }
   .site-header .nav-wishlist { padding-inline: 3px; }
   .site-header .nav-cart .badge,
   .site-header .nav-wishlist .badge { min-width: 15px; height: 15px; padding-inline: 3px; font-size: 8px; }
@@ -2792,13 +2791,11 @@ html { scroll-behavior: smooth; }
 }
 
 
-/* Guía táctil situada debajo del recorrido horizontal de categorías. */
-@media (max-width: 760px) {
-  .cats__scroll-hint {
-    display: flex; justify-content: center; align-items: center; gap: 9px;
-    margin-top: 2px; color: var(--gold);
-    font: 700 9px/1.2 var(--mono); letter-spacing: .14em;
-    text-transform: uppercase; white-space: nowrap;
-  }
-  .cats__scroll-hint span { font-size: 17px; line-height: .8; }
+/* Guía visible en todos los tamaños para indicar el desplazamiento horizontal. */
+.cats__scroll-hint {
+  display: flex; justify-content: flex-start; align-items: center; gap: 12px;
+  margin-top: 4px; color: var(--gold);
+  font: 700 14.4px/1.25 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; white-space: nowrap;
 }
+.cats__scroll-hint span { font-size: 27px; line-height: .8; }
